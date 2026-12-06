@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Cami"
 include(":app")
+include(":looks-check")

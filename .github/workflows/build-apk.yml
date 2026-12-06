@@ -33,7 +33,7 @@ jobs:
           done
           ls -la samples
           set -o pipefail
-          SAMPLES_DIR="$PWD/samples" LOOKS_OUT="$PWD/looks" gradle :app:testReleaseUnitTest --stacktrace 2>&1 | tee build.log
+          gradle :looks-check:run --args="$PWD/samples $PWD/looks" --stacktrace 2>&1 | tee build.log
           ls -la looks
 
       - uses: actions/upload-artifact@v4
