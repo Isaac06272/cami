@@ -251,12 +251,16 @@ fun CameraScreen(
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Pill("⚡ " + listOf("Off", "On", "Auto")[flashMode], flashMode != 0) { flashMode = (flashMode + 1) % 3 }
-            Pill("⏱ " + if (timer == 0) "Off" else "${timer}s", timer != 0) {
+            Pill(
+                if (flashMode == 0) Glyph.FLASH_OFF else Glyph.FLASH,
+                "Flash " + listOf("off", "on", "auto")[flashMode],
+                flashMode != 0,
+            ) { flashMode = (flashMode + 1) % 3 }
+            Pill(Glyph.TIMER, if (timer == 0) "Timer off" else "${timer}s timer", timer != 0) {
                 timer = when (timer) { 0 -> 3; 3 -> 10; else -> 0 }
             }
-            Pill("📅 Date", dateStamp) { dateStamp = !dateStamp }
-            Pill("🖼 " + Frames.names[frame], frame != Frames.NONE) { frame = (frame + 1) % Frames.names.size }
+            Pill(Glyph.DATE, "Date", dateStamp) { dateStamp = !dateStamp }
+            Pill(Glyph.FRAME, Frames.names[frame], frame != Frames.NONE) { frame = (frame + 1) % Frames.names.size }
         }
 
         // Viewfinder
@@ -337,7 +341,7 @@ fun CameraScreen(
 
                     // Filter name tag
                     Text(
-                        "${filter.emoji} ${filter.name}",
+                        filter.name,
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .padding(14.dp)
@@ -362,7 +366,9 @@ fun CameraScreen(
             }
         }
 
-        // Filter carousel
+        // Filter carousel: each bubble shows a little scene through that filter
+        var previews by remember { mutableStateOf<List<Bitmap>?>(null) }
+        LaunchedEffect(Unit) { previews = withContext(Dispatchers.Default) { FilterPreviews.render() } }
         val listState = rememberLazyListState()
         LaunchedEffect(filterIndex) {
             listState.animateScrollToItem((filterIndex - 2).coerceAtLeast(0))
@@ -376,7 +382,7 @@ fun CameraScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             itemsIndexed(Filters.all) { i, f ->
-                FilterBubble(f, i == filterIndex) { filterIndex = i }
+                FilterBubble(f, previews?.getOrNull(i), i == filterIndex) { filterIndex = i }
             }
         }
 
@@ -409,7 +415,7 @@ fun CameraScreen(
                             .clip(RoundedCornerShape(13.dp)),
                     )
                 } else {
-                    Text("🖼", fontSize = 24.sp)
+                    MimiIcon(Glyph.PHOTO, Pink, Modifier.size(28.dp))
                 }
             }
 
@@ -431,7 +437,11 @@ fun CameraScreen(
                         .background(Brush.linearGradient(listOf(Color(0xFFFF8FC0), Pink, PinkDeep))),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("♥", fontSize = 30.sp, color = Color.White)
+                    Canvas(Modifier.size(30.dp)) {
+                        drawIntoCanvas {
+                            Cuties.drawHeart(it.nativeCanvas, size.width / 2f, size.height * 0.58f, size.width, 0xFFFFFFFF.toInt(), outline = false)
+                        }
+                    }
                 }
             }
 
@@ -447,51 +457,60 @@ fun CameraScreen(
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("🔄", fontSize = 26.sp)
+                MimiIcon(Glyph.FLIP, PinkDeep, Modifier.size(28.dp))
             }
         }
     }
 }
 
 @Composable
-private fun Pill(text: String, active: Boolean, onClick: () -> Unit) {
-    Text(
-        text,
-        modifier = Modifier
+private fun Pill(glyph: Glyph, text: String, active: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .height(44.dp)
             .clip(RoundedCornerShape(50))
             .background(if (active) Pink else Color.White)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        color = if (active) Color.White else Plum,
-        fontWeight = FontWeight.Bold,
-        fontSize = 13.sp,
-    )
+            .padding(start = 12.dp, end = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        MimiIcon(glyph, if (active) Color.White else PinkDeep, Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(text, color = if (active) Color.White else Plum, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+    }
 }
 
 @Composable
-private fun FilterBubble(f: CamFilter, selected: Boolean, onClick: () -> Unit) {
+private fun FilterBubble(f: CamFilter, preview: Bitmap?, selected: Boolean, onClick: () -> Unit) {
     Column(
         Modifier
-            .width(68.dp)
+            .width(72.dp)
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val shape = RoundedCornerShape(18.dp)
         Box(
             Modifier
-                .size(if (selected) 56.dp else 50.dp)
-                .clip(CircleShape)
+                .size(60.dp)
+                .clip(shape)
                 .background(Brush.linearGradient(listOf(Color(f.swatch.first), Color(f.swatch.second))))
-                .border(if (selected) 3.dp else 2.dp, if (selected) Pink else Color.White, CircleShape),
-            contentAlignment = Alignment.Center,
+                .border(if (selected) 3.dp else 2.dp, if (selected) Pink else Color.White, shape),
         ) {
-            Text(f.emoji, fontSize = 22.sp)
+            if (preview != null) {
+                Image(
+                    preview.asImageBitmap(),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
         }
         Spacer(Modifier.height(4.dp))
         Text(
             f.name,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             color = if (selected) PinkDeep else Plum,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,

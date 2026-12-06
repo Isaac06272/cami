@@ -132,7 +132,7 @@ fun GalleryScreen(onBack: () -> Unit) {
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RoundButton("←", onBack)
+            RoundButton(Glyph.BACK, onBack)
             Spacer(Modifier.width(12.dp))
             Column {
                 Text("My cute photos", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Pink)
@@ -209,7 +209,7 @@ private fun Viewer(
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RoundButton("✕", onClose)
+            RoundButton(Glyph.CLOSE, onClose)
             Spacer(Modifier.weight(1f))
             Text("${pager.currentPage + 1} / ${photos.size}", color = Color.White, fontWeight = FontWeight.Bold)
         }
@@ -238,10 +238,10 @@ private fun Viewer(
                 .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ActionButton("Share ♡", Pink, Modifier.weight(1f)) {
+            ActionButton(Glyph.SHARE, "Share", Pink, Modifier.weight(1f)) {
                 photos.getOrNull(pager.currentPage)?.let(onShare)
             }
-            ActionButton("Delete", Color.White.copy(alpha = 0.18f), Modifier.weight(1f)) {
+            ActionButton(Glyph.TRASH, "Delete", Color.White.copy(alpha = 0.18f), Modifier.weight(1f)) {
                 photos.getOrNull(pager.currentPage)?.let(onDelete)
             }
         }
@@ -250,7 +250,7 @@ private fun Viewer(
 }
 
 @Composable
-private fun RoundButton(label: String, onClick: () -> Unit) {
+private fun RoundButton(glyph: Glyph, onClick: () -> Unit) {
     Box(
         Modifier
             .size(44.dp)
@@ -259,12 +259,12 @@ private fun RoundButton(label: String, onClick: () -> Unit) {
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, fontSize = 20.sp, color = PinkDeep, fontWeight = FontWeight.Black)
+        MimiIcon(glyph, PinkDeep, Modifier.size(22.dp))
     }
 }
 
 @Composable
-private fun ActionButton(label: String, bg: Color, modifier: Modifier, onClick: () -> Unit) {
+private fun ActionButton(glyph: Glyph, label: String, bg: Color, modifier: Modifier, onClick: () -> Unit) {
     Box(
         modifier
             .height(52.dp)
@@ -273,6 +273,10 @@ private fun ActionButton(label: String, bg: Color, modifier: Modifier, onClick: 
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            MimiIcon(glyph, Color.White, Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        }
     }
 }
