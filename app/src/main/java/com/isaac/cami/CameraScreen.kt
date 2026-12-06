@@ -139,7 +139,17 @@ fun CameraScreen(
 
     val liveView = remember { LiveView(ctx) }
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
-    DisposableEffect(Unit) { onDispose { analysisExecutor.shutdown() } }
+    // Leaving the camera screen (e.g. for the gallery) releases the camera, then its frame thread.
+    DisposableEffect(Unit) {
+        onDispose {
+            try {
+                ProcessCameraProvider.getInstance(ctx).get().unbindAll()
+            } catch (e: Exception) {
+                android.util.Log.e("Cami", "Unbind failed", e)
+            }
+            analysisExecutor.shutdown()
+        }
+    }
     val shutterSound = remember { MediaActionSound().apply { load(MediaActionSound.SHUTTER_CLICK) } }
     DisposableEffect(Unit) { onDispose { shutterSound.release() } }
 
@@ -181,7 +191,6 @@ fun CameraScreen(
                         .build()
                 )
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
                 .build()
             analysis.setAnalyzer(analysisExecutor, liveView.analyzer)
             val selector = CameraSelector.Builder().requireLensFacing(lensFacing).build()

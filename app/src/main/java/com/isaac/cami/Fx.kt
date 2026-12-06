@@ -162,7 +162,9 @@ object Fx {
                     typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
                     setShadowLayer(w * 0.004f, w * 0.004f, w * 0.004f, Color.BLACK)
                 }
-                c.drawText("PLAY ▶", w * 0.06f, w * 0.1f, p)
+                p.textAlign = Paint.Align.RIGHT
+                c.drawText("PLAY ▶", w * 0.94f, w * 0.12f, p)
+                p.textAlign = Paint.Align.LEFT
                 c.drawText(SimpleDateFormat("h:mm a", Locale.US).format(now).uppercase(Locale.US), w * 0.06f, h - w * 0.12f, p)
                 c.drawText(SimpleDateFormat("MMM. dd yyyy", Locale.US).format(now).uppercase(Locale.US), w * 0.06f, h - w * 0.055f, p)
             }
