@@ -1,96 +1,13 @@
 package com.isaac.cami
 
-import android.graphics.Bitmap
-import android.graphics.BitmapShader
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.ColorMatrix
-import android.graphics.LinearGradient
-import android.graphics.Matrix
-import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
-import android.graphics.RadialGradient
-import android.graphics.RectF
-import android.graphics.Shader
-import android.graphics.Typeface
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.Random
-import kotlin.math.hypot
+import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
 
-/** Light leak styles. */
-enum class Leak { NONE, WARM, PINK, RAINBOW }
-
-class CamFilter(
-    val name: String,
-    val emoji: String,
-    val matrix: ColorMatrix,
-    val swatch: Pair<Int, Int>,
-    val vignette: Float = 0f,
-    val grain: Float = 0f,
-    val leak: Leak = Leak.NONE,
-)
-
-private fun chain(vararg ms: ColorMatrix): ColorMatrix {
-    val out = ColorMatrix()
-    for (m in ms) out.postConcat(m)
-    return out
-}
-
-private fun sat(s: Float) = ColorMatrix().apply { setSaturation(s) }
-
-private fun contrast(c: Float): ColorMatrix {
-    val t = 128f * (1f - c)
-    return ColorMatrix(floatArrayOf(c, 0f, 0f, 0f, t, 0f, c, 0f, 0f, t, 0f, 0f, c, 0f, t, 0f, 0f, 0f, 1f, 0f))
-}
-
-private fun tint(r: Float, g: Float, b: Float) = ColorMatrix().apply { setScale(r, g, b, 1f) }
-
-private fun shift(r: Float, g: Float, b: Float) =
-    ColorMatrix(floatArrayOf(1f, 0f, 0f, 0f, r, 0f, 1f, 0f, 0f, g, 0f, 0f, 1f, 0f, b, 0f, 0f, 0f, 1f, 0f))
-
-private fun sepia() = ColorMatrix(
-    floatArrayOf(
-        0.393f, 0.769f, 0.189f, 0f, 0f,
-        0.349f, 0.686f, 0.168f, 0f, 0f,
-        0.272f, 0.534f, 0.131f, 0f, 0f,
-        0f, 0f, 0f, 1f, 0f,
-    )
-)
-
-/** Lifted blacks and softer contrast, like old film. */
-private fun fade(amount: Float = 1f) = chain(contrast(1f - 0.2f * amount), shift(22f * amount, 20f * amount, 24f * amount))
-
-/** Every filter is free. No locks, no ads, no premium. */
-object Filters {
-    val all: List<CamFilter> = listOf(
-        CamFilter("Original", "📷", ColorMatrix(), 0xFFFFFFFF.toInt() to 0xFFFFD6E7.toInt()),
-        CamFilter("Peachy", "🍑", chain(sat(1.1f), tint(1.08f, 1.0f, 0.94f), shift(8f, 4f, 0f)), 0xFFFFC9A8.toInt() to 0xFFFF9EB5.toInt(), vignette = 0.15f),
-        CamFilter("Golden", "🌻", chain(sat(1.15f), contrast(1.08f), tint(1.1f, 1.02f, 0.85f), shift(6f, 4f, -4f)), 0xFFFFD36E.toInt() to 0xFFFF9F43.toInt(), vignette = 0.35f, grain = 0.25f),
-        CamFilter("Sakura", "🌸", chain(sat(1.05f), tint(1.08f, 0.95f, 1.04f), shift(18f, 0f, 12f), fade(0.5f)), 0xFFFFC1DA.toInt() to 0xFFFF86B6.toInt(), vignette = 0.15f),
-        CamFilter("Cotton Candy", "🍭", chain(sat(0.9f), contrast(0.92f), shift(25f, 5f, 30f)), 0xFFFFB8E0.toInt() to 0xFFB8D8FF.toInt(), leak = Leak.PINK),
-        CamFilter("Pink Dream", "💗", chain(tint(1.12f, 0.92f, 1.08f), shift(20f, 0f, 15f)), 0xFFFF7EB6.toInt() to 0xFFE85DFF.toInt(), vignette = 0.2f, leak = Leak.PINK),
-        CamFilter("Bubblegum", "🫧", chain(sat(1.3f), shift(20f, -5f, 15f)), 0xFFFF6FB5.toInt() to 0xFF7EE8FF.toInt()),
-        CamFilter("Berry", "🍓", chain(tint(1.08f, 0.9f, 1.0f), contrast(1.1f), sat(1.1f)), 0xFFE0245E.toInt() to 0xFF9B1B5A.toInt(), vignette = 0.3f),
-        CamFilter("Disposable", "🎞️", chain(contrast(1.15f), sat(1.2f), tint(1.06f, 1.0f, 0.9f)), 0xFFFFB347.toInt() to 0xFFFF6F61.toInt(), vignette = 0.5f, grain = 0.45f, leak = Leak.WARM),
-        CamFilter("Retro 98", "📼", chain(fade(), sat(0.8f), tint(1.06f, 1.0f, 0.9f)), 0xFFE8C9A0.toInt() to 0xFFB08968.toInt(), vignette = 0.3f, grain = 0.5f),
-        CamFilter("Polaroid", "🖼️", chain(shift(10f, 8f, 0f), contrast(0.88f), sat(0.85f), tint(1.05f, 1.0f, 0.92f)), 0xFFFFF3D6.toInt() to 0xFFD9C3A5.toInt(), vignette = 0.25f, grain = 0.15f),
-        CamFilter("Mint", "🌿", chain(tint(0.92f, 1.06f, 1.0f), shift(0f, 10f, 6f), sat(0.95f)), 0xFFB5F5D8.toInt() to 0xFF7FD8C0.toInt()),
-        CamFilter("Cool Film", "❄️", chain(tint(0.95f, 1.02f, 1.08f), contrast(1.05f), sat(0.9f)), 0xFFB8D8FF.toInt() to 0xFF7FA8E8.toInt(), grain = 0.3f),
-        CamFilter("Sunset", "🌅", chain(tint(1.15f, 0.98f, 0.85f), shift(15f, 0f, -10f)), 0xFFFF9A5A.toInt() to 0xFFFF5F8F.toInt(), vignette = 0.2f, leak = Leak.WARM),
-        CamFilter("Dreamy", "☁️", chain(fade(), shift(15f, 15f, 15f), sat(0.9f)), 0xFFE8E0FF.toInt() to 0xFFFFE0F0.toInt(), leak = Leak.RAINBOW),
-        CamFilter("Lomo", "🔮", chain(contrast(1.3f), sat(1.35f)), 0xFF5A3FA0.toInt() to 0xFFFF4F96.toInt(), vignette = 0.7f),
-        CamFilter("Vintage", "🕰️", chain(sat(0.5f), tint(1.1f, 1.0f, 0.8f), shift(10f, 5f, -5f)), 0xFFD9B38C.toInt() to 0xFF8C6A4F.toInt(), vignette = 0.4f, grain = 0.4f),
-        CamFilter("Faded", "🌫️", chain(fade(1.6f), sat(0.75f)), 0xFFD8D0D8.toInt() to 0xFFB8AEC0.toInt(), grain = 0.2f),
-        CamFilter("Sepia", "🧸", chain(sepia()), 0xFFC8A070.toInt() to 0xFF8A6440.toInt(), vignette = 0.3f, grain = 0.3f),
-        CamFilter("Mono", "🤍", chain(sat(0f), contrast(1.1f)), 0xFFFFFFFF.toInt() to 0xFF9A9A9A.toInt()),
-        CamFilter("Noir", "🖤", chain(sat(0f), contrast(1.4f)), 0xFF5A5A5A.toInt() to 0xFF111111.toInt(), vignette = 0.6f, grain = 0.5f),
-        CamFilter("Midnight", "🦇", chain(sat(0.7f), tint(0.95f, 0.85f, 1.1f), shift(10f, -5f, 25f), contrast(1.15f)), 0xFF3E2C52.toInt() to 0xFFFF5FA2.toInt(), vignette = 0.55f, grain = 0.2f),
-    )
-}
+enum class Leak { NONE, WARM, RED, RAINBOW }
+enum class DateStyle { FILM, DIGITAL, CAMCORDER }
 
 /** Frames added around the finished photo. */
 object Frames {
@@ -98,175 +15,317 @@ object Frames {
     const val CUTIES = 1
     const val POLAROID = 2
     const val FILM = 3
-    val names = listOf("No frame", "Cuties", "Polaroid", "Pink film")
-    val short = listOf("Frame", "Cuties", "Polaroid", "Film")
+    val names = listOf("No frame", "Cuties", "Instant", "Film strip")
+    val short = listOf("Frame", "Cuties", "Instant", "Film")
 }
 
-/** Overlays shared by the live preview and the saved photo, so what you see is what you get. */
-object Fx {
-
-    private val grainTile: Bitmap by lazy {
-        val n = 160
-        val rnd = Random(7)
-        val px = IntArray(n * n) {
-            val v = (128 + rnd.nextGaussian() * 42).toInt().coerceIn(0, 255)
-            Color.argb(255, v, v, v)
+/**
+ * One camera / film emulation. The colour part is a recipe that gets baked into a
+ * 3D lookup table; the texture part (grain, halation, leaks...) is drawn on top.
+ * Arrays are (r, g, b). Hue arrays are per colour sector: red, yellow, green, cyan, blue, magenta.
+ */
+class Look(
+    val name: String,
+    val kind: String,
+    // colour
+    val exposure: Float = 0f,
+    val temp: Float = 0f,          // + warmer, - cooler
+    val tint: Float = 0f,          // + magenta, - green
+    val contrast: Float = 0f,      // -1..1, S-curve
+    val sat: Float = 1f,
+    val mono: FloatArray? = null,  // channel mix for black and white
+    val gamma: FloatArray = floatArrayOf(1f, 1f, 1f),
+    val black: FloatArray = floatArrayOf(0f, 0f, 0f),
+    val white: FloatArray = floatArrayOf(1f, 1f, 1f),
+    val shadows: FloatArray = floatArrayOf(0f, 0f, 0f),
+    val highlights: FloatArray = floatArrayOf(0f, 0f, 0f),
+    val hues: FloatArray = FloatArray(6),
+    val sats: FloatArray = floatArrayOf(1f, 1f, 1f, 1f, 1f, 1f),
+    // texture
+    val grain: Float = 0f,
+    val grainSize: Float = 1f,
+    val colorNoise: Boolean = false,
+    val vignette: Float = 0f,
+    val halation: Float = 0f,
+    val bloom: Float = 0f,
+    val leak: Leak = Leak.NONE,
+    val scanlines: Boolean = false,
+    val dateStyle: DateStyle = DateStyle.FILM,
+    val frame: Int = Frames.NONE,
+) {
+    private fun curve(x: Float): Float {
+        val v = x.coerceIn(0f, 1f)
+        return if (contrast >= 0f) {
+            val s = v * v * (3f - 2f * v)
+            v + (s - v) * contrast
+        } else {
+            0.5f + (v - 0.5f) * (1f + contrast)
         }
-        Bitmap.createBitmap(px, n, n, Bitmap.Config.ARGB_8888)
     }
 
-    fun dateText(): String = SimpleDateFormat("''yy MM dd", Locale.US).format(Date())
+    /** The colour recipe, on 0..1 RGB. */
+    fun color(rIn: Float, gIn: Float, bIn: Float, out: FloatArray) {
+        var r = rIn; var g = gIn; var b = bIn
+        val m = mono
+        if (m != null) {
+            val l = r * m[0] + g * m[1] + b * m[2]
+            r = l; g = l; b = l
+        }
+        if (exposure != 0f) {
+            val e = 2f.pow(exposure)
+            r *= e; g *= e; b *= e
+        }
+        r *= 1f + 0.12f * temp
+        b *= 1f - 0.12f * temp
+        g *= 1f - 0.08f * tint
 
-    fun drawOverlays(c: Canvas, w: Float, h: Float, f: CamFilter, dateStamp: Boolean, stickers: Boolean) {
-        val big = max(w, h)
-
-        when (f.leak) {
-            Leak.NONE -> Unit
-            Leak.WARM -> leak(c, w, h, w * 0.02f, h * 0.12f, big * 0.65f, 0xB0FF8A3D.toInt(), 0x60FF5FA2)
-            Leak.PINK -> leak(c, w, h, w * 0.98f, h * 0.08f, big * 0.6f, 0xA0FF6FB5.toInt(), 0x50C77DFF)
-            Leak.RAINBOW -> {
-                val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    shader = LinearGradient(
-                        0f, 0f, w, h,
-                        intArrayOf(0x50FF9AC8, 0x40FFE38A, 0x308AF0D0, 0x40A8B8FF, 0x50E8A0FF),
-                        null, Shader.TileMode.CLAMP,
-                    )
-                    xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
+        if (m == null) {
+            // selective hue / saturation in HSV
+            val mx = max(r, max(g, b)); val mn = min(r, min(g, b)); val d = mx - mn
+            if (mx > 0f && d > 1e-5f) {
+                var h = when (mx) {
+                    r -> 60f * (((g - b) / d) % 6f)
+                    g -> 60f * ((b - r) / d + 2f)
+                    else -> 60f * ((r - g) / d + 4f)
                 }
-                c.drawRect(0f, 0f, w, h, p)
-            }
-        }
-
-        if (f.vignette > 0f) {
-            val r = hypot(w, h) / 2f
-            val a = (f.vignette * 230).toInt().coerceIn(0, 255)
-            val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                shader = RadialGradient(
-                    w / 2f, h / 2f, r,
-                    intArrayOf(0, 0, Color.argb(a, 20, 0, 15)),
-                    floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP,
-                )
-            }
-            c.drawRect(0f, 0f, w, h, p)
-        }
-
-        if (f.grain > 0f) {
-            val p = Paint().apply {
-                shader = BitmapShader(grainTile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT).apply {
-                    setLocalMatrix(Matrix().apply { val k = w / 720f; setScale(k, k) })
+                if (h < 0f) h += 360f
+                var s = d / mx
+                val v = mx
+                var hueShift = 0f; var satMul = 0f
+                for (i in 0 until 6) {
+                    var dist = abs(h - i * 60f)
+                    if (dist > 180f) dist = 360f - dist
+                    val w = max(0f, 1f - dist / 60f)
+                    hueShift += w * hues[i]; satMul += w * sats[i]
                 }
-                alpha = (f.grain * 170).toInt().coerceIn(0, 255)
-                xfermode = PorterDuffXfermode(PorterDuff.Mode.OVERLAY)
+                h = (h + hueShift + 360f) % 360f
+                s = (s * satMul).coerceIn(0f, 1f)
+                val c = v * s
+                val x = c * (1f - abs((h / 60f) % 2f - 1f))
+                val o = v - c
+                when ((h / 60f).toInt()) {
+                    0 -> { r = c; g = x; b = 0f }
+                    1 -> { r = x; g = c; b = 0f }
+                    2 -> { r = 0f; g = c; b = x }
+                    3 -> { r = 0f; g = x; b = c }
+                    4 -> { r = x; g = 0f; b = c }
+                    else -> { r = c; g = 0f; b = x }
+                }
+                r += o; g += o; b += o
             }
-            c.drawRect(0f, 0f, w, h, p)
-        }
-
-        if (stickers) drawStickers(c, w, h)
-
-        if (dateStamp) {
-            val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = 0xFFFF8A2A.toInt()
-                textSize = w * 0.05f
-                typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-                textAlign = Paint.Align.RIGHT
-                setShadowLayer(w * 0.012f, 0f, 0f, 0xCCFF5A1A.toInt())
-            }
-            c.drawText(dateText(), w * 0.94f, h - w * 0.06f, p)
-        }
-    }
-
-    private fun leak(c: Canvas, w: Float, h: Float, x: Float, y: Float, r: Float, c1: Int, c2: Int) {
-        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = RadialGradient(x, y, r, intArrayOf(c1, c2, 0), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
-            xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
-        }
-        c.drawRect(0f, 0f, w, h, p)
-    }
-
-    private fun drawStickers(c: Canvas, w: Float, h: Float) {
-        Cuties.drawMimi(c, w * 0.17f, h - w * 0.13f, w * 0.22f)
-        Cuties.drawNyx(c, w * 0.8f, w * 0.2f, w * 0.18f)
-        Cuties.drawHeart(c, w * 0.1f, w * 0.1f, w * 0.07f)
-        Cuties.drawHeart(c, w * 0.33f, h - w * 0.06f, w * 0.045f, 0xFFFF9CC7.toInt())
-        Cuties.drawHeart(c, w * 0.93f, h * 0.55f, w * 0.05f, 0xFFFF7EB6.toInt())
-        Cuties.drawSparkle(c, w * 0.22f, w * 0.08f, w * 0.03f)
-        Cuties.drawSparkle(c, w * 0.6f, w * 0.06f, w * 0.022f)
-        Cuties.drawSparkle(c, w * 0.92f, h * 0.45f, w * 0.025f)
-        Cuties.drawSparkle(c, w * 0.06f, h * 0.7f, w * 0.025f)
-    }
-
-    /** Renders the final photo: filter, overlays, then the frame. */
-    fun render(src: Bitmap, f: CamFilter, dateStamp: Boolean, frame: Int, mirror: Boolean): Bitmap {
-        val scale = minOf(1f, 2400f / max(src.width, src.height))
-        val w = (src.width * scale).toInt()
-        val h = (src.height * scale).toInt()
-        val photo = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val c = Canvas(photo)
-        val m = Matrix().apply {
-            setScale(scale, scale)
-            if (mirror) {
-                postScale(-1f, 1f)
-                postTranslate(w.toFloat(), 0f)
+            if (sat != 1f) {
+                val l = 0.299f * r + 0.587f * g + 0.114f * b
+                r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat
             }
         }
-        val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG).apply {
-            colorFilter = android.graphics.ColorMatrixColorFilter(f.matrix)
+
+        r = curve(r); g = curve(g); b = curve(b)
+        if (gamma[0] != 1f) r = r.pow(gamma[0])
+        if (gamma[1] != 1f) g = g.pow(gamma[1])
+        if (gamma[2] != 1f) b = b.pow(gamma[2])
+
+        val l = (0.299f * r + 0.587f * g + 0.114f * b).coerceIn(0f, 1f)
+        val sh = (1f - l) * (1f - l)
+        val hi = l * l
+        r += shadows[0] * sh + highlights[0] * hi
+        g += shadows[1] * sh + highlights[1] * hi
+        b += shadows[2] * sh + highlights[2] * hi
+
+        out[0] = (black[0] + r.coerceIn(0f, 1f) * (white[0] - black[0])).coerceIn(0f, 1f)
+        out[1] = (black[1] + g.coerceIn(0f, 1f) * (white[1] - black[1])).coerceIn(0f, 1f)
+        out[2] = (black[2] + b.coerceIn(0f, 1f) * (white[2] - black[2])).coerceIn(0f, 1f)
+    }
+
+    @Volatile private var lut64: IntArray? = null
+    @Volatile private var lut33: IntArray? = null
+
+    private fun build(n: Int, binCenter: Boolean): IntArray {
+        val data = IntArray(n * n * n)
+        val o = FloatArray(3)
+        val step = if (binCenter) 256f / n else 255f / (n - 1)
+        val off = if (binCenter) step / 2f else 0f
+        for (ri in 0 until n) for (gi in 0 until n) for (bi in 0 until n) {
+            color((ri * step + off) / 255f, (gi * step + off) / 255f, (bi * step + off) / 255f, o)
+            data[(ri * n + gi) * n + bi] = (0xFF shl 24) or
+                ((o[0] * 255f + 0.5f).toInt() shl 16) or
+                ((o[1] * 255f + 0.5f).toInt() shl 8) or
+                (o[2] * 255f + 0.5f).toInt()
         }
-        c.drawBitmap(src, m, paint)
-        drawOverlays(c, w.toFloat(), h.toFloat(), f, dateStamp, frame == Frames.CUTIES)
-        return when (frame) {
-            Frames.POLAROID -> polaroid(photo).also { photo.recycle() }
-            Frames.FILM -> film(photo).also { photo.recycle() }
-            else -> photo
+        return data
+    }
+
+    /** 64x64x64 table for the live preview (nearest lookup, fast). */
+    fun preview(): IntArray = lut64 ?: build(64, true).also { lut64 = it }
+
+    /** 33x33x33 table for photos and thumbnails (trilinear, smooth). */
+    fun precise(): IntArray = lut33 ?: build(33, false).also { lut33 = it }
+}
+
+object Luts {
+    /** Live preview: one lookup per pixel. */
+    fun applyFast(px: IntArray, count: Int, lut: IntArray) {
+        for (i in 0 until count) {
+            val c = px[i]
+            px[i] = lut[(((c shr 18) and 63) shl 12) or (((c shr 10) and 63) shl 6) or ((c shr 2) and 63)]
         }
     }
 
-    private fun polaroid(photo: Bitmap): Bitmap {
-        val w = photo.width.toFloat()
-        val h = photo.height.toFloat()
-        val b = w * 0.055f
-        val bottom = w * 0.26f
-        val out = Bitmap.createBitmap((w + 2 * b).toInt(), (h + b + bottom).toInt(), Bitmap.Config.ARGB_8888)
-        val c = Canvas(out)
-        c.drawColor(0xFFFFFCF7.toInt())
-        c.drawBitmap(photo, b, b, null)
-        val title = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFFFF5FA2.toInt()
-            textSize = w * 0.065f
-            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
-        }
-        c.drawText("Cami ♡", b * 1.4f, h + b + bottom * 0.5f, title)
-        val sub = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFF9A7A8C.toInt()
-            textSize = w * 0.036f
-            typeface = Typeface.create(Typeface.SERIF, Typeface.ITALIC)
-        }
-        c.drawText(SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date()), b * 1.45f, h + b + bottom * 0.75f, sub)
-        Cuties.drawMimi(c, out.width - b - bottom * 0.4f, h + b + bottom * 0.62f, bottom * 0.5f)
-        Cuties.drawHeart(c, out.width - b - bottom * 0.95f, h + b + bottom * 0.4f, bottom * 0.16f)
-        return out
-    }
-
-    private fun film(photo: Bitmap): Bitmap {
-        val w = photo.width.toFloat()
-        val h = photo.height.toFloat()
-        val side = w * 0.1f
-        val tb = w * 0.035f
-        val out = Bitmap.createBitmap((w + 2 * side).toInt(), (h + 2 * tb).toInt(), Bitmap.Config.ARGB_8888)
-        val c = Canvas(out)
-        c.drawColor(0xFFFF7EB6.toInt())
-        c.drawBitmap(photo, side, tb, null)
-        val hole = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFF0F6.toInt() }
-        val hw = side * 0.42f
-        val hh = side * 0.3f
-        val step = side * 0.62f
-        var y = tb + step * 0.3f
-        while (y + hh < out.height - tb * 0.5f) {
-            for (x in floatArrayOf(side / 2f, out.width - side / 2f)) {
-                c.drawRoundRect(RectF(x - hw / 2, y, x + hw / 2, y + hh), hh * 0.3f, hh * 0.3f, hole)
+    /** Photos: trilinear interpolation in a 33^3 table, no banding. */
+    fun applySmooth(px: IntArray, count: Int, lut: IntArray) {
+        val n = 33
+        val k = 32f / 255f
+        for (i in 0 until count) {
+            val c = px[i]
+            val rf = ((c shr 16) and 255) * k
+            val gf = ((c shr 8) and 255) * k
+            val bf = (c and 255) * k
+            val r0 = min(floor(rf).toInt(), 31); val g0 = min(floor(gf).toInt(), 31); val b0 = min(floor(bf).toInt(), 31)
+            val fr = rf - r0; val fg = gf - g0; val fb = bf - b0
+            val i000 = (r0 * n + g0) * n + b0
+            val i001 = i000 + 1
+            val i010 = i000 + n
+            val i011 = i010 + 1
+            val i100 = i000 + n * n
+            val i101 = i100 + 1
+            val i110 = i100 + n
+            val i111 = i110 + 1
+            var out = 0xFF shl 24
+            var shift = 16
+            while (shift >= 0) {
+                val c000 = (lut[i000] shr shift) and 255; val c001 = (lut[i001] shr shift) and 255
+                val c010 = (lut[i010] shr shift) and 255; val c011 = (lut[i011] shr shift) and 255
+                val c100 = (lut[i100] shr shift) and 255; val c101 = (lut[i101] shr shift) and 255
+                val c110 = (lut[i110] shr shift) and 255; val c111 = (lut[i111] shr shift) and 255
+                val c00 = c000 + (c001 - c000) * fb; val c01 = c010 + (c011 - c010) * fb
+                val c10 = c100 + (c101 - c100) * fb; val c11 = c110 + (c111 - c110) * fb
+                val c0 = c00 + (c01 - c00) * fg; val c1 = c10 + (c11 - c10) * fg
+                val v = (c0 + (c1 - c0) * fr + 0.5f).toInt().coerceIn(0, 255)
+                out = out or (v shl shift)
+                shift -= 8
             }
-            y += step
+            px[i] = out
         }
-        return out
     }
+}
+
+private fun f3(r: Float, g: Float, b: Float) = floatArrayOf(r, g, b)
+
+/** Every camera is free. Names describe the look; no brand film stocks are claimed. */
+object Filters {
+    val all: List<Look> = listOf(
+        Look("Original", "No filter"),
+        Look("Gold 200", "Color negative",
+            temp = 0.35f, contrast = 0.25f, sat = 1.1f,
+            hues = floatArrayOf(6f, -4f, 0f, 0f, 0f, 0f), sats = floatArrayOf(1.1f, 1.2f, 0.95f, 0.9f, 0.9f, 1f),
+            black = f3(0.035f, 0.03f, 0.02f), white = f3(1f, 0.98f, 0.92f),
+            highlights = f3(0.03f, 0.015f, -0.03f),
+            grain = 0.35f, vignette = 0.25f),
+        Look("Portrait 400", "Color negative",
+            exposure = 0.1f, temp = 0.18f, contrast = 0.08f, sat = 0.88f,
+            hues = floatArrayOf(4f, -2f, 6f, 0f, -4f, 0f), sats = floatArrayOf(0.95f, 1f, 0.85f, 0.9f, 0.85f, 0.9f),
+            black = f3(0.05f, 0.045f, 0.045f), white = f3(0.98f, 0.96f, 0.93f),
+            shadows = f3(0f, 0.01f, 0.02f),
+            grain = 0.25f, vignette = 0.15f),
+        Look("Super 400", "Color negative",
+            temp = -0.05f, tint = -0.15f, contrast = 0.3f, sat = 1.08f,
+            hues = floatArrayOf(0f, 0f, 14f, 4f, 0f, 0f), sats = floatArrayOf(1.05f, 1f, 1.1f, 1.1f, 1f, 1f),
+            black = f3(0.03f, 0.04f, 0.035f), white = f3(0.97f, 1f, 0.98f),
+            shadows = f3(-0.02f, 0.02f, 0.01f), highlights = f3(0.01f, 0f, -0.02f),
+            grain = 0.4f, vignette = 0.2f),
+        Look("Daylight 200", "Color negative",
+            temp = -0.12f, tint = -0.05f, contrast = 0.2f, sat = 1.0f,
+            hues = floatArrayOf(-3f, 0f, 10f, 0f, -6f, 0f), sats = floatArrayOf(1f, 0.95f, 1.05f, 1.15f, 1.1f, 1f),
+            black = f3(0.03f, 0.035f, 0.045f),
+            shadows = f3(-0.01f, 0.01f, 0.03f),
+            grain = 0.3f, vignette = 0.15f),
+        Look("Vivid 100", "Color negative",
+            temp = 0.08f, contrast = 0.38f, sat = 1.3f,
+            hues = floatArrayOf(-4f, 0f, 0f, 0f, 4f, 0f), sats = floatArrayOf(1.2f, 1.1f, 1.05f, 1.1f, 1.2f, 1.05f),
+            black = f3(0.01f, 0.01f, 0.015f),
+            grain = 0.15f, vignette = 0.2f),
+        Look("Tungsten 800T", "Cinema film",
+            temp = -0.38f, tint = 0.05f, contrast = 0.28f, sat = 1.05f,
+            hues = floatArrayOf(-6f, -8f, 10f, 0f, 0f, 0f),
+            black = f3(0.02f, 0.04f, 0.06f), white = f3(1f, 0.97f, 0.95f),
+            shadows = f3(-0.03f, 0.02f, 0.05f), highlights = f3(0.04f, 0.01f, -0.03f),
+            grain = 0.45f, halation = 0.75f, bloom = 0.25f, vignette = 0.25f),
+        Look("Pastel 400H", "Color negative",
+            exposure = 0.25f, temp = -0.05f, tint = -0.05f, contrast = -0.12f, sat = 0.85f,
+            hues = floatArrayOf(0f, 0f, 16f, 0f, -4f, 0f), sats = floatArrayOf(0.9f, 0.85f, 0.9f, 1f, 0.9f, 0.9f),
+            black = f3(0.08f, 0.09f, 0.1f), white = f3(0.98f, 0.99f, 0.98f),
+            shadows = f3(-0.01f, 0.02f, 0.03f),
+            grain = 0.25f, vignette = 0.1f),
+        Look("Slide 100", "Slide film",
+            temp = 0.0f, tint = 0.08f, contrast = 0.55f, sat = 1.35f,
+            hues = floatArrayOf(-4f, 0f, -6f, 0f, 6f, 0f), sats = floatArrayOf(1.15f, 1.1f, 1.2f, 1.2f, 1.25f, 1.1f),
+            gamma = f3(1.05f, 1.05f, 1.08f), shadows = f3(0.01f, -0.01f, 0.03f),
+            grain = 0.15f, vignette = 0.35f),
+        Look("Expired 1998", "Old film",
+            temp = 0.2f, tint = 0.25f, contrast = -0.05f, sat = 0.8f,
+            hues = floatArrayOf(8f, -6f, 12f, 0f, 0f, 0f),
+            black = f3(0.09f, 0.06f, 0.1f), white = f3(0.96f, 0.93f, 0.85f),
+            shadows = f3(0.03f, -0.02f, 0.04f), highlights = f3(0.04f, 0.02f, -0.04f),
+            grain = 0.6f, grainSize = 1.4f, vignette = 0.4f, leak = Leak.WARM),
+        Look("X-Pro", "Cross-processed",
+            contrast = 0.45f, sat = 1.25f,
+            gamma = f3(0.85f, 0.9f, 1.35f),
+            black = f3(0.02f, 0.03f, 0.12f), white = f3(1f, 1f, 0.82f),
+            highlights = f3(0.04f, 0.04f, -0.05f),
+            grain = 0.3f, vignette = 0.5f),
+        Look("Bleach", "Bleach bypass",
+            temp = -0.05f, contrast = 0.55f, sat = 0.45f,
+            black = f3(0.02f, 0.02f, 0.025f),
+            grain = 0.35f, vignette = 0.3f),
+        Look("Instant 600", "Instant film",
+            exposure = 0.05f, temp = 0.15f, tint = -0.08f, contrast = -0.1f, sat = 0.85f,
+            hues = floatArrayOf(6f, -6f, 10f, 0f, -8f, 0f),
+            black = f3(0.08f, 0.1f, 0.1f), white = f3(0.97f, 0.95f, 0.85f),
+            shadows = f3(-0.02f, 0.03f, 0.04f), highlights = f3(0.03f, 0.02f, -0.03f),
+            grain = 0.2f, vignette = 0.35f, bloom = 0.2f, frame = Frames.POLAROID),
+        Look("Instant Mini", "Instant film",
+            exposure = 0.2f, temp = -0.1f, contrast = 0.15f, sat = 1.05f,
+            hues = floatArrayOf(0f, 0f, 6f, 0f, 0f, 0f),
+            black = f3(0.04f, 0.045f, 0.06f),
+            shadows = f3(0f, 0.01f, 0.03f),
+            grain = 0.15f, vignette = 0.2f, bloom = 0.15f, frame = Frames.POLAROID),
+        Look("Disposable", "Point and shoot",
+            temp = 0.18f, tint = -0.06f, contrast = 0.32f, sat = 1.15f,
+            hues = floatArrayOf(4f, 0f, 8f, 0f, 0f, 0f),
+            black = f3(0.03f, 0.045f, 0.035f),
+            shadows = f3(-0.01f, 0.025f, 0.01f),
+            grain = 0.55f, grainSize = 1.2f, vignette = 0.55f, leak = Leak.RED),
+        Look("Lomo", "Toy camera",
+            contrast = 0.5f, sat = 1.4f,
+            gamma = f3(0.95f, 1f, 1.12f),
+            black = f3(0.015f, 0.01f, 0.04f),
+            grain = 0.35f, vignette = 0.85f),
+        Look("CCD 2005", "Digital camera",
+            exposure = 0.2f, temp = -0.18f, tint = 0.06f, contrast = 0.22f, sat = 1.12f,
+            hues = floatArrayOf(-4f, 0f, 0f, 0f, 4f, 0f), sats = floatArrayOf(1.1f, 1f, 1f, 1.1f, 1.15f, 1.1f),
+            white = f3(1f, 1f, 1f), shadows = f3(0f, 0f, 0.02f),
+            grain = 0.3f, grainSize = 0.8f, colorNoise = true, bloom = 0.3f, vignette = 0.1f,
+            dateStyle = DateStyle.DIGITAL),
+        Look("Camcorder 98", "Video tape",
+            temp = 0.05f, contrast = -0.05f, sat = 0.8f,
+            hues = floatArrayOf(6f, 0f, -6f, 0f, 0f, 0f),
+            black = f3(0.05f, 0.05f, 0.07f), white = f3(0.95f, 0.96f, 0.95f),
+            grain = 0.35f, grainSize = 1.6f, colorNoise = true, bloom = 0.35f, vignette = 0.15f,
+            scanlines = true, dateStyle = DateStyle.CAMCORDER),
+        Look("Mono 400", "Black and white",
+            mono = f3(0.3f, 0.6f, 0.1f), contrast = 0.35f,
+            black = f3(0.03f, 0.03f, 0.03f),
+            grain = 0.6f, grainSize = 1.3f, vignette = 0.3f),
+        Look("Mono Fine", "Black and white",
+            mono = f3(0.25f, 0.6f, 0.15f), contrast = 0.12f, exposure = 0.05f,
+            black = f3(0.05f, 0.05f, 0.05f), white = f3(0.97f, 0.97f, 0.97f),
+            grain = 0.2f, grainSize = 0.8f, vignette = 0.15f),
+        Look("Red Filter", "Black and white",
+            mono = f3(0.85f, 0.2f, -0.05f), contrast = 0.5f,
+            grain = 0.45f, vignette = 0.45f),
+        Look("Sepia Print", "Toned print",
+            mono = f3(0.3f, 0.59f, 0.11f), contrast = 0.15f,
+            black = f3(0.1f, 0.07f, 0.04f), white = f3(0.98f, 0.92f, 0.8f),
+            shadows = f3(0.02f, 0f, -0.02f),
+            grain = 0.35f, vignette = 0.4f),
+    )
 }

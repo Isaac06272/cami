@@ -2,19 +2,21 @@ package com.isaac.cami
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.ColorMatrixColorFilter
-import android.graphics.Paint
-import android.view.View
 import android.widget.Toast
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageCapture
-import androidx.camera.core.Preview
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
+import androidx.camera.core.DisplayOrientedMeteringPointFactory
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.resolutionselector.ResolutionStrategy
+import android.media.MediaActionSound
+import android.util.Size
+import androidx.compose.runtime.DisposableEffect
+import java.util.concurrent.Executors
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -135,10 +137,27 @@ fun CameraScreen(
 
     val filter = Filters.all[filterIndex]
 
-    val previewView = remember {
-        PreviewView(ctx).apply {
-            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
-            scaleType = PreviewView.ScaleType.FILL_CENTER
+    val liveView = remember { LiveView(ctx) }
+    val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
+    DisposableEffect(Unit) { onDispose { analysisExecutor.shutdown() } }
+    val shutterSound = remember { MediaActionSound().apply { load(MediaActionSound.SHUTTER_CLICK) } }
+    DisposableEffect(Unit) { onDispose { shutterSound.release() } }
+
+    // Live thumbnails: the camera view through every look, refreshed about once a second.
+    var thumbs by remember { mutableStateOf<List<Bitmap>?>(null) }
+    val thumbBusy = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
+    LaunchedEffect(Unit) {
+        thumbs = withContext(Dispatchers.Default) { Thumbs.render(Thumbs.chart) }
+        liveView.onThumbSource = { src ->
+            if (thumbBusy.compareAndSet(false, true)) {
+                scope.launch(Dispatchers.Default) {
+                    try {
+                        thumbs = Thumbs.render(src)
+                    } finally {
+                        thumbBusy.set(false)
+                    }
+                }
+            }
         }
     }
     val imageCapture = remember {
@@ -152,11 +171,24 @@ fun CameraScreen(
     LaunchedEffect(lensFacing) {
         try {
             val provider = ctx.cameraProvider()
-            val preview = Preview.Builder().setResolutionSelector(ratio43).build()
-            preview.setSurfaceProvider(previewView.surfaceProvider)
+            val analysis = ImageAnalysis.Builder()
+                .setResolutionSelector(
+                    ResolutionSelector.Builder()
+                        .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+                        .setResolutionStrategy(
+                            ResolutionStrategy(Size(960, 720), ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)
+                        )
+                        .build()
+                )
+                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+                .build()
+            analysis.setAnalyzer(analysisExecutor, liveView.analyzer)
             val selector = CameraSelector.Builder().requireLensFacing(lensFacing).build()
             provider.unbindAll()
-            camera = provider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
+            liveView.clear()
+            liveView.mirror = lensFacing == CameraSelector.LENS_FACING_FRONT
+            camera = provider.bindToLifecycle(lifecycleOwner, selector, analysis, imageCapture)
         } catch (e: Exception) {
             android.util.Log.e("Cami", "Camera bind failed", e)
             camera = null
@@ -173,11 +205,17 @@ fun CameraScreen(
         }
     }
 
-    // Live filter: tint the preview's hardware layer with the filter's colour matrix.
+    // The live view renders every frame through the selected camera's lookup table.
+    var lastLook by remember { mutableIntStateOf(filterIndex) }
     LaunchedEffect(filterIndex) {
-        val paint = Paint().apply { colorFilter = ColorMatrixColorFilter(filter.matrix) }
-        previewView.setLayerType(View.LAYER_TYPE_HARDWARE, paint)
+        val prev = Filters.all[lastLook]
+        if (filter.frame != Frames.NONE) frame = filter.frame
+        else if (prev.frame != Frames.NONE && frame == prev.frame) frame = Frames.NONE
+        lastLook = filterIndex
+        liveView.look = filter
     }
+    LaunchedEffect(dateStamp) { liveView.dateStamp = dateStamp }
+    LaunchedEffect(frame) { liveView.stickers = frame == Frames.CUTIES }
 
     LaunchedEffect(Unit) {
         lastThumb = withContext(Dispatchers.IO) {
@@ -195,6 +233,7 @@ fun CameraScreen(
                     delay(1000)
                 }
                 countdown = 0
+                shutterSound.play(MediaActionSound.SHUTTER_CLICK)
                 launch {
                     whiteFlash.snapTo(0.9f)
                     whiteFlash.animateTo(0f, tween(380))
@@ -279,7 +318,7 @@ fun CameraScreen(
                         .border(4.dp, Color.White, RoundedCornerShape(28.dp))
                         .background(Plum),
                 ) {
-                    AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
+                    AndroidView(factory = { liveView }, modifier = Modifier.fillMaxSize())
 
                     Canvas(
                         Modifier
@@ -301,7 +340,10 @@ fun CameraScreen(
                                     },
                                     onTap = { pos ->
                                         val cam = camera ?: return@detectTapGestures
-                                        val point = previewView.meteringPointFactory.createPoint(pos.x, pos.y)
+                                        val display = liveView.display ?: return@detectTapGestures
+                                        val point = DisplayOrientedMeteringPointFactory(
+                                            display, cam.cameraInfo, size.width.toFloat(), size.height.toFloat(),
+                                        ).createPoint(pos.x, pos.y)
                                         cam.cameraControl.startFocusAndMetering(FocusMeteringAction.Builder(point).build())
                                         focusPoint = pos
                                         scope.launch {
@@ -313,9 +355,6 @@ fun CameraScreen(
                                 )
                             },
                     ) {
-                        drawIntoCanvas {
-                            Fx.drawOverlays(it.nativeCanvas, size.width, size.height, filter, dateStamp, frame == Frames.CUTIES)
-                        }
                         val fp = focusPoint
                         if (fp != null && focusAnim.value > 0f) {
                             drawCircle(
@@ -341,7 +380,7 @@ fun CameraScreen(
 
                     // Filter name tag
                     Text(
-                        filter.name,
+                        "${filter.name} · ${filter.kind}",
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .padding(14.dp)
@@ -366,9 +405,7 @@ fun CameraScreen(
             }
         }
 
-        // Filter carousel: each bubble shows a little scene through that filter
-        var previews by remember { mutableStateOf<List<Bitmap>?>(null) }
-        LaunchedEffect(Unit) { previews = withContext(Dispatchers.Default) { FilterPreviews.render() } }
+        // Filter carousel: each bubble shows the live view through that camera
         val listState = rememberLazyListState()
         LaunchedEffect(filterIndex) {
             listState.animateScrollToItem((filterIndex - 2).coerceAtLeast(0))
@@ -382,7 +419,7 @@ fun CameraScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             itemsIndexed(Filters.all) { i, f ->
-                FilterBubble(f, previews?.getOrNull(i), i == filterIndex) { filterIndex = i }
+                FilterBubble(f, thumbs?.getOrNull(i), i == filterIndex) { filterIndex = i }
             }
         }
 
@@ -481,7 +518,7 @@ private fun Pill(glyph: Glyph, text: String, active: Boolean, onClick: () -> Uni
 }
 
 @Composable
-private fun FilterBubble(f: CamFilter, preview: Bitmap?, selected: Boolean, onClick: () -> Unit) {
+private fun FilterBubble(f: Look, preview: Bitmap?, selected: Boolean, onClick: () -> Unit) {
     Column(
         Modifier
             .width(72.dp)
@@ -495,7 +532,7 @@ private fun FilterBubble(f: CamFilter, preview: Bitmap?, selected: Boolean, onCl
             Modifier
                 .size(60.dp)
                 .clip(shape)
-                .background(Brush.linearGradient(listOf(Color(f.swatch.first), Color(f.swatch.second))))
+                .background(Plum)
                 .border(if (selected) 3.dp else 2.dp, if (selected) Pink else Color.White, shape),
         ) {
             if (preview != null) {

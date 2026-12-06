@@ -98,33 +98,38 @@ fun MimiIcon(glyph: Glyph, tint: Color, modifier: Modifier) {
     }
 }
 
-/** A tiny sunny scene with Mimi, rendered through each filter for the filter picker. */
-object FilterPreviews {
-    private fun scene(n: Int): Bitmap {
-        val b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
-        val c = ACanvas(b)
-        val f = n.toFloat()
-        val sky = Paint().apply {
-            shader = LinearGradient(0f, 0f, 0f, f * 0.7f, 0xFF7EC8F5.toInt(), 0xFFFFD9E8.toInt(), Shader.TileMode.CLAMP)
+
+/** Filter thumbnails: the live camera view (or a colour chart before the first frame) through each look. */
+object Thumbs {
+    val chart: Bitmap by lazy {
+        val w = 90; val h = 120
+        val px = IntArray(w * h)
+        val hsv = FloatArray(3)
+        for (y in 0 until h) for (x in 0 until w) {
+            px[y * w + x] = if (y < h * 0.7f) {
+                hsv[0] = x * 360f / w
+                hsv[1] = 0.25f + 0.6f * (y / (h * 0.7f))
+                hsv[2] = 0.95f - 0.25f * (y / (h * 0.7f))
+                android.graphics.Color.HSVToColor(hsv)
+            } else {
+                val v = (x * 255 / (w - 1))
+                android.graphics.Color.rgb(v, v, v)
+            }
         }
-        c.drawRect(0f, 0f, f, f, sky)
-        c.drawCircle(f * 0.8f, f * 0.2f, f * 0.11f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFD35A.toInt() })
-        val hill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF8ED16F.toInt() }
-        c.drawCircle(f * 0.15f, f * 1.25f, f * 0.6f, hill)
-        hill.color = 0xFF6BBF59.toInt()
-        c.drawCircle(f * 0.9f, f * 1.3f, f * 0.62f, hill)
-        Cuties.drawMimi(c, f * 0.5f, f * 0.72f, f * 0.44f)
-        Cuties.drawHeart(c, f * 0.18f, f * 0.22f, f * 0.12f, 0xFFFF5FA2.toInt(), outline = false)
-        return b
+        Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     }
 
-    fun render(n: Int = 160): List<Bitmap> {
-        val base = scene(n)
-        return Filters.all.map { flt ->
-            val out = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
-            val c = ACanvas(out)
-            c.drawBitmap(base, 0f, 0f, Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = ColorMatrixColorFilter(flt.matrix) })
-            Fx.drawOverlays(c, n.toFloat(), n.toFloat(), flt, dateStamp = false, stickers = false)
+    fun render(src: Bitmap): List<Bitmap> {
+        val w = src.width; val h = src.height
+        val base = IntArray(w * h)
+        src.getPixels(base, 0, w, 0, 0, w, h)
+        val px = IntArray(w * h)
+        return Filters.all.map { look ->
+            System.arraycopy(base, 0, px, 0, base.size)
+            Luts.applySmooth(px, px.size, look.precise())
+            val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            out.setPixels(px, 0, w, 0, 0, w, h)
+            Fx.drawOverlays(ACanvas(out), w.toFloat(), h.toFloat(), look, false, false, 1)
             out
         }
     }

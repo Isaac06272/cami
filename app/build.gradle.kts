@@ -71,3 +71,13 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}
+
+tasks.withType<Test>().configureEach {
+    environment("SAMPLES_DIR", System.getenv("SAMPLES_DIR") ?: "")
+    environment("LOOKS_OUT", System.getenv("LOOKS_OUT") ?: "")
+    systemProperty("java.awt.headless", "true")
+}

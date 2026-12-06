@@ -54,7 +54,7 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb logcat -c
 
-N=$(python3 -c "import re;print(len(re.findall(r'CamFilter\(\"', open('app/src/main/java/com/isaac/cami/Filters.kt').read())))")
+N=$(python3 -c "import re;print(len(re.findall(r'Look\(\"', open('app/src/main/java/com/isaac/cami/Filters.kt').read())))")
 echo "Testing $N filters"
 for i in $(seq 0 $((N - 1))); do
   start_app --ei filter "$i"
