@@ -2,7 +2,7 @@
 
 A pink film camera for Android where **every filter is free**.
 
-**[⬇ Download MimiCam.apk](https://github.com/Isaac06272/cami/releases/latest/download/MimiCam.apk)** · Android 8.0+
+**[⬇ Download MimiCam.apk](https://github.com/Isaac06272/cami/raw/refs/heads/apk/MimiCam.apk)** · Android 8.0+
 
 - 22 filters (Peachy, Golden, Sakura, Cotton Candy, Pink Dream, Disposable, Retro 98, Polaroid, Noir, Midnight and more), all unlocked, no ads
 - Film effects: grain, vignette and light leaks, live in the viewfinder
@@ -13,4 +13,4 @@ A pink film camera for Android where **every filter is free**.
 
 Mimi (a pink bunny) and Nyx (a little bat-kitty) are original characters drawn in code.
 
-Every push to `main` builds the APK in GitHub Actions and attaches it to the latest release.
+Every push to `main` builds the APK in GitHub Actions and tests every filter on an emulator, then publishes it to the `apk` branch (and Releases, when allowed).

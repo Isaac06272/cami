@@ -102,7 +102,20 @@ jobs:
         with:
           name: MimiCam-apk
 
+      # Direct download link that always works:
+      # https://github.com/<owner>/<repo>/raw/refs/heads/apk/MimiCam.apk
+      - name: Publish APK to the "apk" branch
+        run: |
+          mkdir apkout && cp MimiCam.apk apkout/
+          cd apkout
+          git init -q -b apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Mimi Cam APK for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk
+
       - name: Publish to Releases
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
