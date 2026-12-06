@@ -11,6 +11,6 @@ A pink film camera for Android where **every filter is free**.
 - Flash, 3s/10s timer, front/back camera (or double-tap the viewfinder), pinch to zoom, tap to focus
 - Built-in gallery with share and delete; photos are saved to `Pictures/Cami`
 
-Mimi (a pink bunny) and Nyx (a little bat-kitty) are original characters drawn in code.
+Cami stars Mimi (a pink bunny) and Nyx (a little bat-kitty), original characters drawn in code.
 
 Every push to `main` builds the APK in GitHub Actions and tests every filter on an emulator, then publishes it to the `apk` branch (and Releases, when allowed).
