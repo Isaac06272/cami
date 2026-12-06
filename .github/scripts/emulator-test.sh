@@ -1,8 +1,8 @@
 #!/bin/bash
-# Drives Mimi Cam on an emulator with a virtual camera: one photo per filter,
+# Drives Cami on an emulator with a virtual camera: one photo per filter,
 # each frame, the front camera and the gallery. Fails on a crash or a missing photo.
 set -u
-PKG=com.isaac.mimicam
+PKG=com.isaac.cami
 OUT=shots
 mkdir -p "$OUT"
 FAIL=0
@@ -28,7 +28,7 @@ PY
 }
 
 count_photos() {
-  adb shell "ls /sdcard/Pictures/MimiCam 2>/dev/null | grep -c jpg" | tr -d '\r'
+  adb shell "ls /sdcard/Pictures/Cami 2>/dev/null | grep -c jpg" | tr -d '\r'
 }
 
 start_app() {
@@ -49,12 +49,12 @@ shoot() {
   FAIL=1
 }
 
-adb install -r -g MimiCam.apk
+adb install -r -g Cami.apk
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb logcat -c
 
-N=$(python3 -c "import re;print(len(re.findall(r'CamFilter\(\"', open('app/src/main/java/com/isaac/mimicam/Filters.kt').read())))")
+N=$(python3 -c "import re;print(len(re.findall(r'CamFilter\(\"', open('app/src/main/java/com/isaac/cami/Filters.kt').read())))")
 echo "Testing $N filters"
 for i in $(seq 0 $((N - 1))); do
   start_app --ei filter "$i"
@@ -82,9 +82,9 @@ echo "Photos saved: $TOTAL (expected $((N + 4)))"
 [ "$TOTAL" -ge $((N + 4)) ] || FAIL=1
 
 mkdir -p "$OUT/photos"
-adb pull /sdcard/Pictures/MimiCam/. "$OUT/photos/" >/dev/null
+adb pull /sdcard/Pictures/Cami/. "$OUT/photos/" >/dev/null
 adb logcat -d -b crash > "$OUT/crash.txt"
-adb logcat -d | grep -iE "mimicam|AndroidRuntime|CameraX|ImageCapture" | tail -400 > "$OUT/log.txt"
+adb logcat -d | grep -iE "cami|AndroidRuntime|CameraX|ImageCapture" | tail -400 > "$OUT/log.txt"
 if [ -s "$OUT/crash.txt" ]; then
   echo "!! app crashed:"; cat "$OUT/crash.txt"; FAIL=1
 fi

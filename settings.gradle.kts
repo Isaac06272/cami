@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MimiCam"
+rootProject.name = "Cami"
 include(":app")

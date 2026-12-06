@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.MimiCam" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.Cami" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/pink_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

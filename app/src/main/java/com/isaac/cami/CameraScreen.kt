@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -158,7 +158,7 @@ fun CameraScreen(
             provider.unbindAll()
             camera = provider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
         } catch (e: Exception) {
-            android.util.Log.e("MimiCam", "Camera bind failed", e)
+            android.util.Log.e("Cami", "Camera bind failed", e)
             camera = null
             Toast.makeText(ctx, "Couldn't open this camera", Toast.LENGTH_SHORT).show()
             if (lensFacing == CameraSelector.LENS_FACING_FRONT) lensFacing = CameraSelector.LENS_FACING_BACK
@@ -212,7 +212,7 @@ fun CameraScreen(
                 lastThumb = thumb
                 Toast.makeText(ctx, "Saved ♡", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                android.util.Log.e("MimiCam", "Capture failed", e)
+                android.util.Log.e("Cami", "Capture failed", e)
                 countdown = 0
                 Toast.makeText(ctx, "Oops, that photo didn't save", Toast.LENGTH_SHORT).show()
             } finally {
@@ -238,7 +238,7 @@ fun CameraScreen(
                 drawIntoCanvas { Cuties.drawMimi(it.nativeCanvas, size.width * 0.5f, size.height * 0.68f, size.width * 0.62f) }
             }
             Spacer(Modifier.width(6.dp))
-            Text("Mimi Cam", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Pink)
+            Text("Cami", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Pink)
             Spacer(Modifier.weight(1f))
             Text("all filters free ♡", fontSize = 12.sp, color = Plum.copy(alpha = 0.6f), fontWeight = FontWeight.SemiBold)
         }

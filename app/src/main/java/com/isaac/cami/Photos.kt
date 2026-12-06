@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.content.ContentUris
 import android.content.ContentValues
@@ -26,7 +26,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 object Photos {
-    private const val FOLDER = "MimiCam"
+    private const val FOLDER = "Cami"
     private val captureExecutor = Executors.newSingleThreadExecutor()
 
     /** Takes a picture and returns it upright. */
@@ -57,7 +57,7 @@ object Photos {
     }
 
     fun save(ctx: Context, bmp: Bitmap): Uri? {
-        val name = "MIMI_" + SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date()) + ".jpg"
+        val name = "CAMI_" + SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date()) + ".jpg"
         val resolver = ctx.contentResolver
         return if (Build.VERSION.SDK_INT >= 29) {
             val values = ContentValues().apply {
@@ -92,7 +92,7 @@ object Photos {
         }
     }
 
-    /** Photos taken with Mimi Cam, newest first. */
+    /** Photos taken with Cami, newest first. */
     fun list(ctx: Context): List<Uri> {
         val out = ArrayList<Uri>()
         val collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI

@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -6,7 +6,7 @@ import android.graphics.Path
 import android.graphics.RectF
 
 /**
- * The Mimi Cam characters, drawn in code so they stay sharp at any size.
+ * The Cami characters, drawn in code so they stay sharp at any size.
  * Mimi: a pink bunny with a bow. Nyx: a little bat-kitty with a heart clip.
  * Each one is drawn around (cx, cy), the centre of its head; [s] is the head width.
  */

@@ -1,4 +1,4 @@
-name: Build Mimi Cam APK
+name: Build Cami APK
 
 on:
   push:
@@ -30,12 +30,12 @@ jobs:
           gradle :app:assembleRelease --stacktrace 2>&1 | tee build.log
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk MimiCam.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Cami.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MimiCam-apk
-          path: MimiCam.apk
+          name: Cami-apk
+          path: Cami.apk
 
       # If the build breaks, save the log to a branch so it can be read without signing in.
       - name: Save build log on failure
@@ -60,7 +60,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: MimiCam-apk
+          name: Cami-apk
 
       - name: Enable KVM
         run: |
@@ -100,19 +100,25 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: MimiCam-apk
+          name: Cami-apk
 
       # Direct download link that always works:
-      # https://github.com/<owner>/<repo>/raw/refs/heads/apk/MimiCam.apk
+      # https://github.com/<owner>/<repo>/raw/refs/heads/apk/Cami.apk
       - name: Publish APK to the "apk" branch
         run: |
-          mkdir apkout && cp MimiCam.apk apkout/
+          mkdir apkout && cp Cami.apk apkout/
           cd apkout
           git init -q -b apk
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -A && git commit -qm "Mimi Cam APK for ${GITHUB_SHA::7}"
+          git add -A && git commit -qm "Cami APK for ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk
+
+      - name: Remove the old MimiCam.apk from the release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete-asset latest MimiCam.apk -y -R "$GITHUB_REPOSITORY" || true
 
       - name: Publish to Releases
         continue-on-error: true
@@ -120,9 +126,9 @@ jobs:
         with:
           tag_name: latest
           target_commitish: ${{ github.sha }}
-          name: Mimi Cam (latest build)
+          name: Cami (latest build)
           body: |
-            Mimi Cam, a pink film camera where every filter is free.
-            Download **MimiCam.apk** below and open it on your Android phone (Android 8.0+).
-          files: MimiCam.apk
+            Cami, a pink film camera where every filter is free.
+            Download **Cami.apk** below and open it on your Android phone (Android 8.0+).
+          files: Cami.apk
           make_latest: true

@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.Manifest
 import android.content.Intent
@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
         )
-        setContent { MimiTheme { App() } }
+        setContent { CamiTheme { App() } }
     }
 }
 
@@ -139,7 +139,7 @@ fun WelcomeScreen(denied: Boolean, onAllow: () -> Unit, onSettings: () -> Unit, 
                     Cuties.drawSparkle(c, w * 0.62f, h * 0.06f, w * 0.025f, 0xFFB57BEA.toInt())
                 }
             }
-            Text("Mimi Cam", fontSize = 44.sp, fontWeight = FontWeight.Black, color = Pink)
+            Text("Cami", fontSize = 44.sp, fontWeight = FontWeight.Black, color = Pink)
             Text(
                 "Cute film filters, light leaks, date stamps & frames.\nEvery filter is free, always ♡",
                 color = Plum,
@@ -157,7 +157,7 @@ fun WelcomeScreen(denied: Boolean, onAllow: () -> Unit, onSettings: () -> Unit, 
             }
             if (denied) {
                 Text(
-                    "Mimi needs the camera to take photos. If the button does nothing, allow Camera in settings.",
+                    "Cami needs the camera to take photos. If the button does nothing, allow Camera in settings.",
                     color = Plum.copy(alpha = 0.75f),
                     textAlign = TextAlign.Center,
                     fontSize = 13.sp,

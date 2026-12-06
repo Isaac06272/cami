@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.graphics.Bitmap
 import android.graphics.Canvas as ACanvas

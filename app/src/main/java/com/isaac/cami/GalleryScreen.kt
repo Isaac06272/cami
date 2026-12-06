@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.app.RecoverableSecurityException
 import android.content.Intent

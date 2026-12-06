@@ -7,11 +7,11 @@ plugins {
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
 android {
-    namespace = "com.isaac.mimicam"
+    namespace = "com.isaac.cami"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.isaac.mimicam"
+        applicationId = "com.isaac.cami"
         minSdk = 26
         targetSdk = 35
         versionCode = buildNumber
@@ -21,7 +21,7 @@ android {
     // One fixed key, so every new build installs over the old one.
     signingConfigs {
         create("shared") {
-            storeFile = file("mimicam.keystore")
+            storeFile = file("cami.keystore")
             storePassword = "mimicam"
             keyAlias = "mimicam"
             keyPassword = "mimicam"

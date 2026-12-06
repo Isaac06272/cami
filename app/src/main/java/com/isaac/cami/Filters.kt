@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
@@ -235,7 +235,7 @@ object Fx {
             textSize = w * 0.065f
             typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
         }
-        c.drawText("Mimi Cam ♡", b * 1.4f, h + b + bottom * 0.5f, title)
+        c.drawText("Cami ♡", b * 1.4f, h + b + bottom * 0.5f, title)
         val sub = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = 0xFF9A7A8C.toInt()
             textSize = w * 0.036f

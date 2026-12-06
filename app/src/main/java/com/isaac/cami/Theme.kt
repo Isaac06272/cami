@@ -1,4 +1,4 @@
-package com.isaac.mimicam
+package com.isaac.cami
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
@@ -12,7 +12,7 @@ val PinkBg = Color(0xFFFFF0F6)
 val Plum = Color(0xFF3B2A4A)
 
 @Composable
-fun MimiTheme(content: @Composable () -> Unit) {
+fun CamiTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = lightColorScheme(
             primary = Pink,
