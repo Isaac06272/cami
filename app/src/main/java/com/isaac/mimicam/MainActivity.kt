@@ -96,7 +96,15 @@ fun App() {
             BackHandler { screen = "camera" }
             GalleryScreen(onBack = { screen = "camera" })
         }
-        else -> CameraScreen(onOpenGallery = { screen = "gallery" })
+        else -> {
+            val intent = (ctx as? android.app.Activity)?.intent
+            CameraScreen(
+                onOpenGallery = { screen = "gallery" },
+                startFilter = intent?.getIntExtra("filter", 1) ?: 1,
+                startFrame = intent?.getIntExtra("frame", Frames.NONE) ?: Frames.NONE,
+                startFront = intent?.getBooleanExtra("front", false) ?: false,
+            )
+        }
     }
 }
 

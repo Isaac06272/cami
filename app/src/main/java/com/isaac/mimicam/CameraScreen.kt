@@ -72,6 +72,8 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -105,17 +107,24 @@ private val ratio43 = ResolutionSelector.Builder()
     .build()
 
 @Composable
-fun CameraScreen(onOpenGallery: () -> Unit) {
+fun CameraScreen(
+    onOpenGallery: () -> Unit,
+    startFilter: Int = 1,
+    startFrame: Int = Frames.NONE,
+    startFront: Boolean = false,
+) {
     val ctx = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
 
-    var filterIndex by rememberSaveable { mutableIntStateOf(1) }
-    var lensFacing by rememberSaveable { mutableIntStateOf(CameraSelector.LENS_FACING_BACK) }
+    var filterIndex by rememberSaveable { mutableIntStateOf(startFilter.coerceIn(0, Filters.all.lastIndex)) }
+    var lensFacing by rememberSaveable {
+        mutableIntStateOf(if (startFront) CameraSelector.LENS_FACING_FRONT else CameraSelector.LENS_FACING_BACK)
+    }
     var flashMode by rememberSaveable { mutableIntStateOf(0) } // 0 off, 1 on, 2 auto
     var timer by rememberSaveable { mutableIntStateOf(0) }
     var dateStamp by rememberSaveable { mutableStateOf(true) }
-    var frame by rememberSaveable { mutableIntStateOf(Frames.NONE) }
+    var frame by rememberSaveable { mutableIntStateOf(startFrame.coerceIn(0, Frames.names.lastIndex)) }
 
     var countdown by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
@@ -149,6 +158,7 @@ fun CameraScreen(onOpenGallery: () -> Unit) {
             provider.unbindAll()
             camera = provider.bindToLifecycle(lifecycleOwner, selector, preview, imageCapture)
         } catch (e: Exception) {
+            android.util.Log.e("MimiCam", "Camera bind failed", e)
             camera = null
             Toast.makeText(ctx, "Couldn't open this camera", Toast.LENGTH_SHORT).show()
             if (lensFacing == CameraSelector.LENS_FACING_FRONT) lensFacing = CameraSelector.LENS_FACING_BACK
@@ -202,6 +212,7 @@ fun CameraScreen(onOpenGallery: () -> Unit) {
                 lastThumb = thumb
                 Toast.makeText(ctx, "Saved ♡", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
+                android.util.Log.e("MimiCam", "Capture failed", e)
                 countdown = 0
                 Toast.makeText(ctx, "Oops, that photo didn't save", Toast.LENGTH_SHORT).show()
             } finally {
@@ -383,6 +394,7 @@ fun CameraScreen(onOpenGallery: () -> Unit) {
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
                     .border(3.dp, Color.White, RoundedCornerShape(16.dp))
+                    .semantics { contentDescription = "Gallery" }
                     .clickable(onClick = onOpenGallery),
                 contentAlignment = Alignment.Center,
             ) {
@@ -390,7 +402,7 @@ fun CameraScreen(onOpenGallery: () -> Unit) {
                 if (t != null) {
                     Image(
                         t.asImageBitmap(),
-                        contentDescription = "Gallery",
+                        contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxSize()
@@ -408,6 +420,7 @@ fun CameraScreen(onOpenGallery: () -> Unit) {
                     .scale(pressScale)
                     .clip(CircleShape)
                     .background(Color.White)
+                    .semantics { contentDescription = "Shutter" }
                     .clickable { shoot() },
                 contentAlignment = Alignment.Center,
             ) {
@@ -427,6 +440,7 @@ fun CameraScreen(onOpenGallery: () -> Unit) {
                     .size(58.dp)
                     .clip(CircleShape)
                     .background(Color.White)
+                    .semantics { contentDescription = "Flip camera" }
                     .clickable {
                         lensFacing = if (lensFacing == CameraSelector.LENS_FACING_BACK)
                             CameraSelector.LENS_FACING_FRONT else CameraSelector.LENS_FACING_BACK

@@ -37,18 +37,6 @@ jobs:
           name: MimiCam-apk
           path: MimiCam.apk
 
-      - name: Publish to Releases
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          target_commitish: ${{ github.sha }}
-          name: Mimi Cam (latest build)
-          body: |
-            Mimi Cam, a pink film camera where every filter is free.
-            Download **MimiCam.apk** below and open it on your Android phone (Android 8.0+).
-          files: MimiCam.apk
-          make_latest: true
-
       # If the build breaks, save the log to a branch so it can be read without signing in.
       - name: Save build log on failure
         if: failure()
@@ -61,3 +49,67 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add -A && git commit -qm "Build log for ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" build-log
+
+  # Installs the APK on an emulator with a virtual camera and takes a photo with every filter.
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: MimiCam-apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back emulated -camera-front emulated
+          script: bash .github/scripts/emulator-test.sh
+
+      - name: Save screenshots to the "screenshots" branch
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          cd shots
+          # keep the branch small: shrink the saved photos
+          if command -v convert >/dev/null; then
+            for f in photos/*.jpg; do [ -f "$f" ] && convert "$f" -resize 900x900 -quality 80 "$f"; done
+          fi
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Emulator test for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" screenshots
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MimiCam-apk
+
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          target_commitish: ${{ github.sha }}
+          name: Mimi Cam (latest build)
+          body: |
+            Mimi Cam, a pink film camera where every filter is free.
+            Download **MimiCam.apk** below and open it on your Android phone (Android 8.0+).
+          files: MimiCam.apk
+          make_latest: true

@@ -55,6 +55,8 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -172,6 +174,7 @@ fun GalleryScreen(onBack: () -> Unit) {
                             .aspectRatio(1f)
                             .clip(RoundedCornerShape(14.dp))
                             .background(Color.White)
+                            .semantics { contentDescription = "Photo ${i + 1}" }
                             .clickable { openIndex = i },
                     ) {
                         thumb?.let {
