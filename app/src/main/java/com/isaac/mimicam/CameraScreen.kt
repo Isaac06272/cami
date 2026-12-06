@@ -249,18 +249,18 @@ fun CameraScreen(
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 14.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Pill(
                 if (flashMode == 0) Glyph.FLASH_OFF else Glyph.FLASH,
-                "Flash " + listOf("off", "on", "auto")[flashMode],
+                listOf("Off", "On", "Auto")[flashMode],
                 flashMode != 0,
             ) { flashMode = (flashMode + 1) % 3 }
-            Pill(Glyph.TIMER, if (timer == 0) "Timer off" else "${timer}s timer", timer != 0) {
+            Pill(Glyph.TIMER, if (timer == 0) "Off" else "${timer}s", timer != 0) {
                 timer = when (timer) { 0 -> 3; 3 -> 10; else -> 0 }
             }
             Pill(Glyph.DATE, "Date", dateStamp) { dateStamp = !dateStamp }
-            Pill(Glyph.FRAME, Frames.names[frame], frame != Frames.NONE) { frame = (frame + 1) % Frames.names.size }
+            Pill(Glyph.FRAME, Frames.short[frame], frame != Frames.NONE) { frame = (frame + 1) % Frames.names.size }
         }
 
         // Viewfinder
@@ -471,12 +471,12 @@ private fun Pill(glyph: Glyph, text: String, active: Boolean, onClick: () -> Uni
             .clip(RoundedCornerShape(50))
             .background(if (active) Pink else Color.White)
             .clickable(onClick = onClick)
-            .padding(start = 12.dp, end = 16.dp),
+            .padding(start = 11.dp, end = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         MimiIcon(glyph, if (active) Color.White else PinkDeep, Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(text, color = if (active) Color.White else Plum, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Spacer(Modifier.width(5.dp))
+        Text(text, color = if (active) Color.White else Plum, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
     }
 }
 

@@ -99,6 +99,7 @@ object Frames {
     const val POLAROID = 2
     const val FILM = 3
     val names = listOf("No frame", "Cuties", "Polaroid", "Pink film")
+    val short = listOf("Frame", "Cuties", "Polaroid", "Film")
 }
 
 /** Overlays shared by the live preview and the saved photo, so what you see is what you get. */
