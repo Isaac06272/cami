@@ -1,0 +1,400 @@
+12-06 19:08:35.359 10118 10158 D Camera2CameraImpl: {Camera@7877359[id=0]} Use cases [androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679, androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620] now ATTACHED
+12-06 19:08:35.359 10118 10158 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:35.360 10118 10158 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:35.362 10118 10158 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:35.363   419  2345 I CameraService: CameraService::connect call (PID 10118 "com.isaac.cami", camera ID 0) and Camera API version 2
+12-06 19:08:35.364   419  2345 I Camera2ClientBase: Camera 0: Opened. Client: com.isaac.cami (PID 10118, UID 10174)
+12-06 19:08:35.412 10118 10158 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:35.412 10118 10158 D Camera2CameraImpl: {Camera@7877359[id=0]} Use case androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620 ACTIVE
+12-06 19:08:35.412 10118 10158 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:35.413 10118 10158 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:35.414 10118 10158 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-4197bb4a-4ce9-4758-b9a5-a2f058394fe9259723620, androidx.camera.core.ImageAnalysis-7649bbf3-fb03-4dfd-a1ac-75f97ba2c9c3171986679] for camera: 0
+12-06 19:08:38.854 10118 10174 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:08:43.658 10118 10127 I com.isaac.cami: Background concurrent copying GC freed 83587(4245KB) AllocSpace objects, 23(1364KB) LOS objects, 49% free, 10MB/21MB, paused 15.879ms,6us total 459.915ms
+12-06 19:08:43.782 10188 10188 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:08:43.875 10188 10188 I AndroidRuntime: Using default boot image
+12-06 19:08:43.875 10188 10188 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:08:44.293 10188 10188 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:08:45.853 10188 10188 D AndroidRuntime: Shutting down VM
+12-06 19:08:47.192 10118 10118 D ImageCapture: takePictureInternal
+12-06 19:08:48.982  1623  1649 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797188928-CAMI_20261206_190848_941.jpg. Uid: 10174
+12-06 19:08:49.258  1623  1649 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797188928-CAMI_20261206_190848_941.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_190848_941.jpg
+12-06 19:08:49.892   485   868 I ActivityManager: Force stopping com.isaac.cami appid=10174 user=0: from pid 10227
+12-06 19:08:49.893   485   868 I ActivityManager: Killing 10118:com.isaac.cami/u0a174 (adj 0): stop com.isaac.cami due to from pid 10227
+12-06 19:08:49.893   485   868 W ActivityTaskManager: Force removing ActivityRecord{e1cc279 u0 com.isaac.cami/.MainActivity} t28 f}}: app died, no saved state
+12-06 19:08:49.896   485   868 W InputManager-JNI: Input channel object '3dafaa3 com.isaac.cami/com.isaac.cami.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 19:08:49.911   987   987 D CarrierSvcBindHelper: onHandleForceStop: [com.isaac.cami]
+12-06 19:08:49.930   485  1840 V ActivityManager: Got obituary of 10118:com.isaac.cami
+12-06 19:08:50.248   485   868 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.isaac.cami/.MainActivity (has extras)} from uid 2000
+12-06 19:08:50.355   419  3701 I Camera2ClientBase: Closed Camera 0. Client was: com.isaac.cami (PID 10118, UID 10174)
+12-06 19:08:50.484 10240 10240 I com.isaac.cami: Using CollectorTypeCC GC.
+12-06 19:08:50.485 10240 10240 W com.isaac.cami: Unexpected CPU variant for x86: x86_64.
+12-06 19:08:50.485 10240 10240 W com.isaac.cami: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-06 19:08:50.533   485   518 I ActivityManager: Start proc 10240:com.isaac.cami/u0a174 for next-top-activity {com.isaac.cami/com.isaac.cami.MainActivity}
+12-06 19:08:50.533   485  1842 D CoreBackPreview: Window{8f7d612 u0 Splash Screen com.isaac.cami}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@279415e, mPriority=0}
+12-06 19:08:50.775 10240 10240 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/lib/x86_64:/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.isaac.cami
+12-06 19:08:50.788 10240 10240 V GraphicsEnvironment: ANGLE Developer option for 'com.isaac.cami' set to: 'default'
+12-06 19:08:50.788 10240 10240 V GraphicsEnvironment: ANGLE GameManagerService for com.isaac.cami: false
+12-06 19:08:50.898   485  1840 D CoreBackPreview: Window{b7b502b u0 com.isaac.cami/com.isaac.cami.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8dfd621, mPriority=0}
+12-06 19:08:50.951 10240 10240 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:08:50.951 10240 10240 W com.isaac.cami: Common causes for lock verification issues are non-optimized dex code
+12-06 19:08:50.951 10240 10240 W com.isaac.cami: and incorrect proguard optimizations.
+12-06 19:08:50.957 10240 10240 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:08:50.957 10240 10240 W com.isaac.cami: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:08:50.957 10240 10240 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:08:50.957 10240 10240 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:08:51.635   485  1840 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@d4c15d0
+12-06 19:08:51.639   758   758 W ToastPresenter: Error calling back com.isaac.cami to notify onToastHide()
+12-06 19:08:52.537 10240 10240 D CameraX : QuirkSettings from app metadata: null
+12-06 19:08:52.538 10240 10240 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-06 19:08:52.541 10240 10240 D ImageCapture: setFlashMode: flashMode = 2
+12-06 19:08:52.547   485   504 I ActivityTaskManager: Displayed com.isaac.cami/.MainActivity: +2s296ms
+12-06 19:08:52.578   485  1840 D CoreBackPreview: Window{8f7d612 u0 Splash Screen com.isaac.cami EXITING}: Setting back callback null
+12-06 19:08:52.578   485  2125 W InputManager-JNI: Input channel object '8f7d612 Splash Screen com.isaac.cami (client)' was disposed without first being removed with the input manager!
+12-06 19:08:52.814  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.isaac.cami fieldId=-1 fieldName=null extras=null}, false)
+12-06 19:08:52.890 10240 10240 D ImageCapture: createPipeline(cameraId: 0, streamSpec: StreamSpec{resolution=1856x1392, dynamicRange=DynamicRange@fcdd00{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@44b3fb, zslDisabled=false})
+12-06 19:08:52.891 10240 10279 D Camera2CameraImpl: {Camera@76e5c0c[id=0]} Use case androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949 ACTIVE
+12-06 19:08:52.892 10240 10279 D Camera2CameraImpl: {Camera@76e5c0c[id=0]} Use case androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949 ACTIVE
+12-06 19:08:52.893 10240 10240 D ImageCapture: onCameraControlReady
+12-06 19:08:52.894 10240 10279 D Camera2CameraImpl: {Camera@76e5c0c[id=0]} Use cases [androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852, androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949] now ATTACHED
+12-06 19:08:52.894 10240 10279 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.894 10240 10279 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.895 10240 10279 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.896   419   419 I CameraService: CameraService::connect call (PID 10240 "com.isaac.cami", camera ID 0) and Camera API version 2
+12-06 19:08:52.896   419   419 I Camera2ClientBase: Camera 0: Opened. Client: com.isaac.cami (PID 10240, UID 10174)
+12-06 19:08:52.945 10240 10279 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.946 10240 10279 D Camera2CameraImpl: {Camera@76e5c0c[id=0]} Use case androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949 ACTIVE
+12-06 19:08:52.946 10240 10279 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.947 10240 10279 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.948 10240 10279 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:52.949 10240 10279 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-5dc88407-9206-4579-9282-2b63eabb56cb265061949, androidx.camera.core.ImageAnalysis-93ec951f-2f27-41a0-86f7-ec86429206a2259496852] for camera: 0
+12-06 19:08:56.764 10240 10299 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:09:00.790 10240 10248 I com.isaac.cami: Background concurrent copying GC freed 84815(4302KB) AllocSpace objects, 27(1572KB) LOS objects, 49% free, 10MB/21MB, paused 33us,37us total 254.734ms
+12-06 19:09:01.479 10311 10311 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:09:01.484 10311 10311 I AndroidRuntime: Using default boot image
+12-06 19:09:01.484 10311 10311 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:09:01.860 10311 10311 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:09:03.267 10311 10311 D AndroidRuntime: Shutting down VM
+12-06 19:09:04.747 10240 10240 D ImageCapture: takePictureInternal
+12-06 19:09:07.169  1623  8021 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797188947-CAMI_20261206_190907_159.jpg. Uid: 10174
+12-06 19:09:07.215  1623  8021 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797188947-CAMI_20261206_190907_159.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_190907_159.jpg
+12-06 19:09:07.777 10240 10247 I com.isaac.cami: JIT allocated 76KB for compiled code of void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:09:07.777 10240 10247 I com.isaac.cami: Compiler allocated 9120KB to compile void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:09:08.211   485   688 I ActivityManager: Force stopping com.isaac.cami appid=10174 user=0: from pid 10353
+12-06 19:09:08.211   485   688 I ActivityManager: Killing 10240:com.isaac.cami/u0a174 (adj 0): stop com.isaac.cami due to from pid 10353
+12-06 19:09:08.212   485   688 W ActivityTaskManager: Force removing ActivityRecord{1ec42b0 u0 com.isaac.cami/.MainActivity} t29 f}}: app died, no saved state
+12-06 19:09:08.217   485   688 W InputManager-JNI: Input channel object 'b7b502b com.isaac.cami/com.isaac.cami.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 19:09:08.230   987   987 D CarrierSvcBindHelper: onHandleForceStop: [com.isaac.cami]
+12-06 19:09:08.274   485  1072 V ActivityManager: Got obituary of 10240:com.isaac.cami
+12-06 19:09:08.480   419  2345 I Camera2ClientBase: Closed Camera 0. Client was: com.isaac.cami (PID 10240, UID 10174)
+12-06 19:09:08.480   485   688 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.isaac.cami/.MainActivity (has extras)} from uid 2000
+12-06 19:09:08.495   485  2292 D CoreBackPreview: Window{49e51b2 u0 Splash Screen com.isaac.cami}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c94ac80, mPriority=0}
+12-06 19:09:08.513   485   518 I ActivityManager: Start proc 10367:com.isaac.cami/u0a174 for next-top-activity {com.isaac.cami/com.isaac.cami.MainActivity}
+12-06 19:09:08.648 10367 10367 I com.isaac.cami: Using CollectorTypeCC GC.
+12-06 19:09:08.649 10367 10367 W com.isaac.cami: Unexpected CPU variant for x86: x86_64.
+12-06 19:09:08.649 10367 10367 W com.isaac.cami: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-06 19:09:08.790 10367 10367 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/lib/x86_64:/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.isaac.cami
+12-06 19:09:08.792 10367 10367 V GraphicsEnvironment: ANGLE Developer option for 'com.isaac.cami' set to: 'default'
+12-06 19:09:08.793 10367 10367 V GraphicsEnvironment: ANGLE GameManagerService for com.isaac.cami: false
+12-06 19:09:09.019   485   501 D CoreBackPreview: Window{30e55 u0 com.isaac.cami/com.isaac.cami.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@734b5f8, mPriority=0}
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: Common causes for lock verification issues are non-optimized dex code
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: and incorrect proguard optimizations.
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:09.152 10367 10367 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:09:09.736   485  1074 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@75a066e
+12-06 19:09:09.740   758   758 W ToastPresenter: Error calling back com.isaac.cami to notify onToastHide()
+12-06 19:09:10.792 10367 10367 D CameraX : QuirkSettings from app metadata: null
+12-06 19:09:10.792 10367 10367 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-06 19:09:10.814 10367 10367 D ImageCapture: setFlashMode: flashMode = 2
+12-06 19:09:10.815   485  1074 D CoreBackPreview: Window{49e51b2 u0 Splash Screen com.isaac.cami EXITING}: Setting back callback null
+12-06 19:09:10.821   485  1514 W InputManager-JNI: Input channel object '49e51b2 Splash Screen com.isaac.cami (client)' was disposed without first being removed with the input manager!
+12-06 19:09:11.082  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.isaac.cami fieldId=-1 fieldName=null extras=null}, false)
+12-06 19:09:11.092   485   504 I ActivityTaskManager: Displayed com.isaac.cami/.MainActivity: +2s286ms
+12-06 19:09:11.232 10367 10367 D ImageCapture: createPipeline(cameraId: 0, streamSpec: StreamSpec{resolution=1856x1392, dynamicRange=DynamicRange@32d118a{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@ad078ad, zslDisabled=false})
+12-06 19:09:11.236 10367 10417 D Camera2CameraImpl: {Camera@5800c5b[id=0]} Use case androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791 ACTIVE
+12-06 19:09:11.243 10367 10411 D Camera2CameraImpl: {Camera@5800c5b[id=0]} Use case androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791 ACTIVE
+12-06 19:09:11.245 10367 10367 D ImageCapture: onCameraControlReady
+12-06 19:09:11.249 10367 10411 D Camera2CameraImpl: {Camera@5800c5b[id=0]} Use cases [androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182, androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791] now ATTACHED
+12-06 19:09:11.255 10367 10411 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:11.271 10367 10411 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:11.298 10367 10411 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:11.315   419  2345 I CameraService: CameraService::connect call (PID 10367 "com.isaac.cami", camera ID 0) and Camera API version 2
+12-06 19:09:11.325   419  2345 I Camera2ClientBase: Camera 0: Opened. Client: com.isaac.cami (PID 10367, UID 10174)
+12-06 19:09:11.474 10367 10411 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:11.474 10367 10411 D Camera2CameraImpl: {Camera@5800c5b[id=0]} Use case androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791 ACTIVE
+12-06 19:09:11.474 10367 10411 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:11.475 10367 10411 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:11.478 10367 10411 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-3c9a0230-d2f9-41ca-b504-ea182d58c8a385485791, androidx.camera.core.ImageAnalysis-a9ce63aa-4a79-4803-97f0-446279e75a3c42253182] for camera: 0
+12-06 19:09:12.698 10430 10430 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-06 19:09:13.009 10458 10458 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-06 19:09:13.175 10478 10478 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-06 19:09:13.497 10497 10497 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-06 19:09:14.129 10517 10517 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-06 19:09:14.327 10534 10534 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-06 19:09:14.916 10367 10554 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:09:23.284 10627 10627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:09:23.295 10627 10627 I AndroidRuntime: Using default boot image
+12-06 19:09:23.295 10627 10627 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:09:23.678 10627 10627 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:09:25.081 10627 10627 D AndroidRuntime: Shutting down VM
+12-06 19:09:27.002 10367 10367 D ImageCapture: takePictureInternal
+12-06 19:09:29.588 10367 10374 I com.isaac.cami: NativeAlloc concurrent copying GC freed 55408(2254KB) AllocSpace objects, 35(1836KB) LOS objects, 49% free, 12MB/24MB, paused 73us,8us total 391.707ms
+12-06 19:09:30.346  1623  1641 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797188970-CAMI_20261206_190930_110.jpg. Uid: 10174
+12-06 19:09:31.028  1623  1641 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797188970-CAMI_20261206_190930_110.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_190930_110.jpg
+12-06 19:09:31.741 10367 10373 I com.isaac.cami: JIT allocated 76KB for compiled code of void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:09:31.741 10367 10373 I com.isaac.cami: Compiler allocated 9120KB to compile void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:09:31.950   485   571 I ActivityManager: Force stopping com.isaac.cami appid=10174 user=0: from pid 10743
+12-06 19:09:32.071   485   571 I ActivityManager: Killing 10367:com.isaac.cami/u0a174 (adj 0): stop com.isaac.cami due to from pid 10743
+12-06 19:09:32.072   485   571 W ActivityTaskManager: Force removing ActivityRecord{b097314 u0 com.isaac.cami/.MainActivity} t30 f}}: app died, no saved state
+12-06 19:09:32.114   485   571 W InputManager-JNI: Input channel object '30e55 com.isaac.cami/com.isaac.cami.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 19:09:32.229   485  2171 V ActivityManager: Got obituary of 10367:com.isaac.cami
+12-06 19:09:32.259   987   987 D CarrierSvcBindHelper: onHandleForceStop: [com.isaac.cami]
+12-06 19:09:32.328   419   419 I Camera2ClientBase: Closed Camera 0. Client was: com.isaac.cami (PID 10367, UID 10174)
+12-06 19:09:32.478   485   571 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.isaac.cami/.MainActivity (has extras)} from uid 2000
+12-06 19:09:32.616   485  1833 D CoreBackPreview: Window{7c7aef5 u0 Splash Screen com.isaac.cami}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@50c3afb, mPriority=0}
+12-06 19:09:32.653   485   518 I ActivityManager: Start proc 10759:com.isaac.cami/u0a174 for next-top-activity {com.isaac.cami/com.isaac.cami.MainActivity}
+12-06 19:09:32.666 10759 10759 I com.isaac.cami: Using CollectorTypeCC GC.
+12-06 19:09:32.666 10759 10759 W com.isaac.cami: Unexpected CPU variant for x86: x86_64.
+12-06 19:09:32.666 10759 10759 W com.isaac.cami: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-06 19:09:33.040 10759 10759 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/lib/x86_64:/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.isaac.cami
+12-06 19:09:33.066 10759 10759 V GraphicsEnvironment: ANGLE Developer option for 'com.isaac.cami' set to: 'default'
+12-06 19:09:33.066 10759 10759 V GraphicsEnvironment: ANGLE GameManagerService for com.isaac.cami: false
+12-06 19:09:33.571   485  2125 D CoreBackPreview: Window{93a4102 u0 com.isaac.cami/com.isaac.cami.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f1ff450, mPriority=0}
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: Common causes for lock verification issues are non-optimized dex code
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: and incorrect proguard optimizations.
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:33.690 10759 10759 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:09:33.841   485  1833 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@bd8c533
+12-06 19:09:33.848   758   758 W ToastPresenter: Error calling back com.isaac.cami to notify onToastHide()
+12-06 19:09:35.409 10759 10759 D CameraX : QuirkSettings from app metadata: null
+12-06 19:09:35.410 10759 10759 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-06 19:09:35.411 10759 10759 D ImageCapture: setFlashMode: flashMode = 2
+12-06 19:09:35.451   485   504 I ActivityTaskManager: Displayed com.isaac.cami/.MainActivity: +2s934ms
+12-06 19:09:35.465   485  2156 D CoreBackPreview: Window{7c7aef5 u0 Splash Screen com.isaac.cami EXITING}: Setting back callback null
+12-06 19:09:35.465   485  1833 W InputManager-JNI: Input channel object '7c7aef5 Splash Screen com.isaac.cami (client)' was disposed without first being removed with the input manager!
+12-06 19:09:35.492  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.isaac.cami fieldId=-1 fieldName=null extras=null}, false)
+12-06 19:09:35.627 10759 10759 D ImageCapture: createPipeline(cameraId: 0, streamSpec: StreamSpec{resolution=1856x1392, dynamicRange=DynamicRange@e5d8d5b{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@82ca6c2, zslDisabled=false})
+12-06 19:09:35.633 10759 10804 D Camera2CameraImpl: {Camera@4b55a[id=0]} Use case androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964 ACTIVE
+12-06 19:09:35.634 10759 10759 D ImageCapture: onCameraControlReady
+12-06 19:09:35.638 10759 10798 D Camera2CameraImpl: {Camera@4b55a[id=0]} Use case androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964 ACTIVE
+12-06 19:09:35.638 10759 10798 D Camera2CameraImpl: {Camera@4b55a[id=0]} Use cases [androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895, androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964] now ATTACHED
+12-06 19:09:35.638 10759 10798 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:35.639 10759 10798 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:35.640 10759 10798 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:35.893   419  3532 I CameraService: CameraService::connect call (PID 10759 "com.isaac.cami", camera ID 0) and Camera API version 2
+12-06 19:09:35.893   419  3532 I Camera2ClientBase: Camera 0: Opened. Client: com.isaac.cami (PID 10759, UID 10174)
+12-06 19:09:35.927 10759 10798 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:35.927 10759 10798 D Camera2CameraImpl: {Camera@4b55a[id=0]} Use case androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964 ACTIVE
+12-06 19:09:35.928 10759 10798 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:35.928 10759 10798 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:35.929 10759 10798 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-711f4ca2-009c-4e5a-9440-db82f81e717151869964, androidx.camera.core.ImageAnalysis-018febde-7604-45d1-bd1c-6e755c0dea8442232895] for camera: 0
+12-06 19:09:39.029 10759 10820 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:09:46.065 10834 10834 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:09:46.085 10834 10834 I AndroidRuntime: Using default boot image
+12-06 19:09:46.086 10834 10834 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:09:46.542 10834 10834 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:09:47.894 10834 10834 D AndroidRuntime: Shutting down VM
+12-06 19:09:49.225 10759 10759 D ImageCapture: takePictureInternal
+12-06 19:09:50.089 10759 10759 W com.isaac.cami: Long monitor contention with owner CameraX-camerax_high_priority (10816) at androidx.camera.core.ImageProxy androidx.camera.core.AndroidImageReaderProxy.acquireLatestImage()(AndroidImageReaderProxy.java:76) waiters=0 in void androidx.camera.core.AndroidImageReaderProxy.lambda$setOnImageAvailableListener$1$androidx-camera-core-AndroidImageReaderProxy(java.util.concurrent.Executor, androidx.camera.core.impl.ImageReaderProxy$OnImageAvailableListener, android.media.ImageReader) for 165ms
+12-06 19:09:52.253  1623  6127 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797188992-CAMI_20261206_190952_114.jpg. Uid: 10174
+12-06 19:09:52.351  1623  6127 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797188992-CAMI_20261206_190952_114.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_190952_114.jpg
+12-06 19:09:53.128 10759 10765 I com.isaac.cami: JIT allocated 76KB for compiled code of void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:09:53.129 10759 10765 I com.isaac.cami: Compiler allocated 9120KB to compile void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:09:53.265   485   848 I ActivityManager: Force stopping com.isaac.cami appid=10174 user=0: from pid 10878
+12-06 19:09:53.266   485   848 I ActivityManager: Killing 10759:com.isaac.cami/u0a174 (adj 0): stop com.isaac.cami due to from pid 10878
+12-06 19:09:53.266   485   848 W ActivityTaskManager: Force removing ActivityRecord{c4bce7e u0 com.isaac.cami/.MainActivity} t31 f}}: app died, no saved state
+12-06 19:09:53.271   485   848 W InputManager-JNI: Input channel object '93a4102 com.isaac.cami/com.isaac.cami.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 19:09:53.313   987   987 D CarrierSvcBindHelper: onHandleForceStop: [com.isaac.cami]
+12-06 19:09:53.370   485  1201 V ActivityManager: Got obituary of 10759:com.isaac.cami
+12-06 19:09:53.533   485   848 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.isaac.cami/.MainActivity (has extras)} from uid 2000
+12-06 19:09:53.600 10890 10890 I com.isaac.cami: Using CollectorTypeCC GC.
+12-06 19:09:53.601 10890 10890 W com.isaac.cami: Unexpected CPU variant for x86: x86_64.
+12-06 19:09:53.601 10890 10890 W com.isaac.cami: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-06 19:09:53.601   485   518 I ActivityManager: Start proc 10890:com.isaac.cami/u0a174 for next-top-activity {com.isaac.cami/com.isaac.cami.MainActivity}
+12-06 19:09:53.709   419  2345 I Camera2ClientBase: Closed Camera 0. Client was: com.isaac.cami (PID 10759, UID 10174)
+12-06 19:09:53.715   485  2156 D CoreBackPreview: Window{7860941 u0 Splash Screen com.isaac.cami}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a68f87d, mPriority=0}
+12-06 19:09:53.831 10890 10890 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/lib/x86_64:/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.isaac.cami
+12-06 19:09:53.898 10890 10890 V GraphicsEnvironment: ANGLE Developer option for 'com.isaac.cami' set to: 'default'
+12-06 19:09:53.898 10890 10890 V GraphicsEnvironment: ANGLE GameManagerService for com.isaac.cami: false
+12-06 19:09:54.061   485  2156 D CoreBackPreview: Window{e42c5b8 u0 com.isaac.cami/com.isaac.cami.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4512f7, mPriority=0}
+12-06 19:09:54.161 10890 10890 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:54.161 10890 10890 W com.isaac.cami: Common causes for lock verification issues are non-optimized dex code
+12-06 19:09:54.161 10890 10890 W com.isaac.cami: and incorrect proguard optimizations.
+12-06 19:09:54.166 10890 10890 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:09:54.166 10890 10890 W com.isaac.cami: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:54.167 10890 10890 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:09:54.167 10890 10890 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:09:54.935   485  1840 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@45bf1a6
+12-06 19:09:54.941   758   758 W ToastPresenter: Error calling back com.isaac.cami to notify onToastHide()
+12-06 19:09:55.757   485   504 I ActivityTaskManager: Displayed com.isaac.cami/.MainActivity: +2s221ms
+12-06 19:09:55.760 10890 10890 D CameraX : QuirkSettings from app metadata: null
+12-06 19:09:55.760 10890 10890 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-06 19:09:55.761 10890 10890 D ImageCapture: setFlashMode: flashMode = 2
+12-06 19:09:55.774   485  2156 D CoreBackPreview: Window{7860941 u0 Splash Screen com.isaac.cami EXITING}: Setting back callback null
+12-06 19:09:55.774   485  2156 W InputManager-JNI: Input channel object '7860941 Splash Screen com.isaac.cami (client)' was disposed without first being removed with the input manager!
+12-06 19:09:55.841  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.isaac.cami fieldId=-1 fieldName=null extras=null}, false)
+12-06 19:09:56.478 10890 10890 D ImageCapture: createPipeline(cameraId: 0, streamSpec: StreamSpec{resolution=1856x1392, dynamicRange=DynamicRange@e5d8d5b{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@82ca6c2, zslDisabled=false})
+12-06 19:09:56.480 10890 10890 D ImageCapture: onCameraControlReady
+12-06 19:09:56.481 10890 10932 D Camera2CameraImpl: {Camera@d825afe[id=0]} Use case androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964 ACTIVE
+12-06 19:09:56.523 10890 10932 D Camera2CameraImpl: {Camera@d825afe[id=0]} Use case androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964 ACTIVE
+12-06 19:09:56.540 10890 10932 D Camera2CameraImpl: {Camera@d825afe[id=0]} Use cases [androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895, androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964] now ATTACHED
+12-06 19:09:56.540 10890 10932 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:56.541 10890 10932 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:56.542 10890 10932 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:56.543   419  3532 I CameraService: CameraService::connect call (PID 10890 "com.isaac.cami", camera ID 0) and Camera API version 2
+12-06 19:09:56.543   419  3532 I Camera2ClientBase: Camera 0: Opened. Client: com.isaac.cami (PID 10890, UID 10174)
+12-06 19:09:56.590 10890 10932 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:56.590 10890 10932 D Camera2CameraImpl: {Camera@d825afe[id=0]} Use case androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964 ACTIVE
+12-06 19:09:56.591 10890 10932 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:56.592 10890 10932 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:56.594 10890 10932 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-7e1fe1bf-db04-43d9-8448-a2bae1f9f1c751869964, androidx.camera.core.ImageAnalysis-4be8aa03-7305-4260-a3e4-9f5f8fae9b3042232895] for camera: 0
+12-06 19:09:59.221 10890 10945 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:10:06.722 10959 10959 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:10:06.726 10959 10959 I AndroidRuntime: Using default boot image
+12-06 19:10:06.726 10959 10959 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:10:07.031 10959 10959 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:10:08.408 10959 10959 D AndroidRuntime: Shutting down VM
+12-06 19:10:09.620 10890 10890 D ImageCapture: takePictureInternal
+12-06 19:10:12.545  1623  6127 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797189012-CAMI_20261206_191012_539.jpg. Uid: 10174
+12-06 19:10:12.599  1623  6127 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797189012-CAMI_20261206_191012_539.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_191012_539.jpg
+12-06 19:10:13.240 10890 10896 I com.isaac.cami: JIT allocated 76KB for compiled code of void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:10:13.240 10890 10896 I com.isaac.cami: Compiler allocated 9120KB to compile void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:10:13.256   485  1838 I ActivityManager: Force stopping com.isaac.cami appid=10174 user=0: from pid 11001
+12-06 19:10:13.262   485  1838 I ActivityManager: Killing 10890:com.isaac.cami/u0a174 (adj 0): stop com.isaac.cami due to from pid 11001
+12-06 19:10:13.267   485  1838 W ActivityTaskManager: Force removing ActivityRecord{bc009d1 u0 com.isaac.cami/.MainActivity} t32 f}}: app died, no saved state
+12-06 19:10:13.272   485  1838 W InputManager-JNI: Input channel object 'e42c5b8 com.isaac.cami/com.isaac.cami.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 19:10:13.300   987   987 D CarrierSvcBindHelper: onHandleForceStop: [com.isaac.cami]
+12-06 19:10:13.337   485  1691 V ActivityManager: Got obituary of 10890:com.isaac.cami
+12-06 19:10:13.564   485  1838 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.isaac.cami/.MainActivity (has extras)} from uid 2000
+12-06 19:10:13.749 11014 11014 I com.isaac.cami: Using CollectorTypeCC GC.
+12-06 19:10:13.750 11014 11014 W com.isaac.cami: Unexpected CPU variant for x86: x86_64.
+12-06 19:10:13.750 11014 11014 W com.isaac.cami: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-06 19:10:13.762   485   518 I ActivityManager: Start proc 11014:com.isaac.cami/u0a174 for next-top-activity {com.isaac.cami/com.isaac.cami.MainActivity}
+12-06 19:10:13.793   485  1841 D CoreBackPreview: Window{94c4086 u0 Splash Screen com.isaac.cami}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3bf2974, mPriority=0}
+12-06 19:10:13.802   419  3615 I Camera2ClientBase: Closed Camera 0. Client was: com.isaac.cami (PID 10890, UID 10174)
+12-06 19:10:14.042 11014 11014 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/lib/x86_64:/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.isaac.cami
+12-06 19:10:14.075 11014 11014 V GraphicsEnvironment: ANGLE Developer option for 'com.isaac.cami' set to: 'default'
+12-06 19:10:14.079 11014 11014 V GraphicsEnvironment: ANGLE GameManagerService for com.isaac.cami: false
+12-06 19:10:14.137   485  1839 D CoreBackPreview: Window{59471d4 u0 com.isaac.cami/com.isaac.cami.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a604e72, mPriority=0}
+12-06 19:10:14.203 11014 11014 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:10:14.203 11014 11014 W com.isaac.cami: Common causes for lock verification issues are non-optimized dex code
+12-06 19:10:14.203 11014 11014 W com.isaac.cami: and incorrect proguard optimizations.
+12-06 19:10:14.204 11014 11014 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:10:14.204 11014 11014 W com.isaac.cami: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:10:14.208 11014 11014 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:10:14.208 11014 11014 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:10:15.004   485  1839 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@1a1f804
+12-06 19:10:15.009   758   758 W ToastPresenter: Error calling back com.isaac.cami to notify onToastHide()
+12-06 19:10:15.911 11014 11014 D CameraX : QuirkSettings from app metadata: null
+12-06 19:10:15.911 11014 11014 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-06 19:10:15.914 11014 11014 D ImageCapture: setFlashMode: flashMode = 2
+12-06 19:10:15.937   485   504 I ActivityTaskManager: Displayed com.isaac.cami/.MainActivity: +2s348ms
+12-06 19:10:15.944  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.isaac.cami fieldId=-1 fieldName=null extras=null}, false)
+12-06 19:10:15.963   485  1839 D CoreBackPreview: Window{94c4086 u0 Splash Screen com.isaac.cami EXITING}: Setting back callback null
+12-06 19:10:15.963   485  1838 W InputManager-JNI: Input channel object '94c4086 Splash Screen com.isaac.cami (client)' was disposed without first being removed with the input manager!
+12-06 19:10:16.150 11014 11014 D ImageCapture: createPipeline(cameraId: 0, streamSpec: StreamSpec{resolution=1856x1392, dynamicRange=DynamicRange@9c9af74{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@2846c3f, zslDisabled=false})
+12-06 19:10:16.152 11014 11014 D ImageCapture: onCameraControlReady
+12-06 19:10:16.269 11014 11063 D Camera2CameraImpl: {Camera@ad6d105[id=0]} Use case androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345 ACTIVE
+12-06 19:10:16.272 11014 11063 D Camera2CameraImpl: {Camera@ad6d105[id=0]} Use case androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345 ACTIVE
+12-06 19:10:16.275 11014 11063 D Camera2CameraImpl: {Camera@ad6d105[id=0]} Use cases [androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104, androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345] now ATTACHED
+12-06 19:10:16.276 11014 11063 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:16.280 11014 11063 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:16.368 11014 11063 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:16.373   419  3532 I CameraService: CameraService::connect call (PID 11014 "com.isaac.cami", camera ID 0) and Camera API version 2
+12-06 19:10:16.373   419  3532 I Camera2ClientBase: Camera 0: Opened. Client: com.isaac.cami (PID 11014, UID 10174)
+12-06 19:10:16.581 11014 11063 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:16.581 11014 11063 D Camera2CameraImpl: {Camera@ad6d105[id=0]} Use case androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345 ACTIVE
+12-06 19:10:16.582 11014 11063 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:16.583 11014 11063 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:16.584 11014 11063 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-ccac27ca-43a0-4b20-930e-3fc0825aa395142101345, androidx.camera.core.ImageAnalysis-7e79be52-01fa-4ace-afe2-366e05ea8290137916104] for camera: 0
+12-06 19:10:19.281 11014 11084 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:10:26.574 11095 11095 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:10:26.594 11095 11095 I AndroidRuntime: Using default boot image
+12-06 19:10:26.594 11095 11095 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:10:26.944 11095 11095 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:10:28.379 11095 11095 D AndroidRuntime: Shutting down VM
+12-06 19:10:29.446 11014 11014 D ImageCapture: takePictureInternal
+12-06 19:10:31.306  1623  6083 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797189031-CAMI_20261206_191031_276.jpg. Uid: 10174
+12-06 19:10:31.439 11014 11021 I com.isaac.cami: NativeAlloc concurrent copying GC freed 44119(1859KB) AllocSpace objects, 23(1212KB) LOS objects, 49% free, 11MB/23MB, paused 28.043ms,8us total 175.520ms
+12-06 19:10:31.523  1623  6083 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797189031-CAMI_20261206_191031_276.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_191031_276.jpg
+12-06 19:10:31.994   485  1879 I ActivityManager: Force stopping com.isaac.cami appid=10174 user=0: from pid 11136
+12-06 19:10:31.995   485  1879 I ActivityManager: Killing 11014:com.isaac.cami/u0a174 (adj 0): stop com.isaac.cami due to from pid 11136
+12-06 19:10:31.996   485  1879 W ActivityTaskManager: Force removing ActivityRecord{193734f u0 com.isaac.cami/.MainActivity} t33 f}}: app died, no saved state
+12-06 19:10:32.001   485  1879 W InputManager-JNI: Input channel object '59471d4 com.isaac.cami/com.isaac.cami.MainActivity (client)' was disposed without first being removed with the input manager!
+12-06 19:10:32.067   485  2171 V ActivityManager: Got obituary of 11014:com.isaac.cami
+12-06 19:10:32.077   987   987 D CarrierSvcBindHelper: onHandleForceStop: [com.isaac.cami]
+12-06 19:10:32.292   485  1879 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.isaac.cami/.MainActivity (has extras)} from uid 2000
+12-06 19:10:32.317   485   518 I ActivityManager: Start proc 11147:com.isaac.cami/u0a174 for next-top-activity {com.isaac.cami/com.isaac.cami.MainActivity}
+12-06 19:10:32.326 11147 11147 I com.isaac.cami: Using CollectorTypeCC GC.
+12-06 19:10:32.327 11147 11147 W com.isaac.cami: Unexpected CPU variant for x86: x86_64.
+12-06 19:10:32.327 11147 11147 W com.isaac.cami: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-06 19:10:32.398 11147 11147 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/lib/x86_64:/data/app/~~xJOoZ10m8FI0LnKEyVMgaA==/com.isaac.cami-l5ufEi4S5t_oOAMcHXLiEQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.isaac.cami
+12-06 19:10:32.405 11147 11147 V GraphicsEnvironment: ANGLE Developer option for 'com.isaac.cami' set to: 'default'
+12-06 19:10:32.405 11147 11147 V GraphicsEnvironment: ANGLE GameManagerService for com.isaac.cami: false
+12-06 19:10:32.530   419   912 I Camera2ClientBase: Closed Camera 0. Client was: com.isaac.cami (PID 11014, UID 10174)
+12-06 19:10:32.563   485  1201 D CoreBackPreview: Window{1d254bd u0 com.isaac.cami/com.isaac.cami.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3b48a03, mPriority=0}
+12-06 19:10:32.603   485  2171 D CoreBackPreview: Window{e7aeffe u0 Splash Screen com.isaac.cami}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@36351ac, mPriority=0}
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: Common causes for lock verification issues are non-optimized dex code
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: and incorrect proguard optimizations.
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-06 19:10:32.730 11147 11147 W com.isaac.cami: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-06 19:10:33.986   485  1201 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@7a9596a
+12-06 19:10:33.992   758   758 W ToastPresenter: Error calling back com.isaac.cami to notify onToastHide()
+12-06 19:10:34.505 11147 11147 D CameraX : QuirkSettings from app metadata: null
+12-06 19:10:34.505 11147 11147 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-06 19:10:34.509   485   504 I ActivityTaskManager: Displayed com.isaac.cami/.MainActivity: +2s207ms
+12-06 19:10:34.512 11147 11147 D ImageCapture: setFlashMode: flashMode = 2
+12-06 19:10:34.529   485  1833 W InputManager-JNI: Input channel object 'e7aeffe Splash Screen com.isaac.cami (client)' was disposed without first being removed with the input manager!
+12-06 19:10:34.530   485  1201 D CoreBackPreview: Window{e7aeffe u0 Splash Screen com.isaac.cami EXITING}: Setting back callback null
+12-06 19:10:34.603  1480  1480 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.isaac.cami fieldId=-1 fieldName=null extras=null}, false)
+12-06 19:10:35.177 11147 11147 D ImageCapture: createPipeline(cameraId: 1, streamSpec: StreamSpec{resolution=1920x1440, dynamicRange=DynamicRange@58c18f5{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@83a4ec4, zslDisabled=false})
+12-06 19:10:35.179 11147 11147 D ImageCapture: onCameraControlReady
+12-06 19:10:35.183 11147 11184 D Camera2CameraImpl: {Camera@61fefff[id=1]} Use case androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278 ACTIVE
+12-06 19:10:35.185 11147 11184 D Camera2CameraImpl: {Camera@61fefff[id=1]} Use case androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278 ACTIVE
+12-06 19:10:35.188 11147 11184 D Camera2CameraImpl: {Camera@61fefff[id=1]} Use cases [androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073, androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278] now ATTACHED
+12-06 19:10:35.189 11147 11184 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:35.189 11147 11184 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:35.192 11147 11184 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:35.194   419  3060 I CameraService: CameraService::connect call (PID 11147 "com.isaac.cami", camera ID 1) and Camera API version 2
+12-06 19:10:35.195   419  3060 I Camera2ClientBase: Camera 1: Opened. Client: com.isaac.cami (PID 11147, UID 10174)
+12-06 19:10:35.249 11147 11184 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:35.249 11147 11184 D Camera2CameraImpl: {Camera@61fefff[id=1]} Use case androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278 ACTIVE
+12-06 19:10:35.249 11147 11184 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:35.250 11147 11184 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:35.253 11147 11184 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278, androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073] for camera: 1
+12-06 19:10:37.879 11147 11204 D ProfileInstaller: Skipping profile installation for com.isaac.cami
+12-06 19:10:44.713 11219 11219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:10:44.768 11219 11219 I AndroidRuntime: Using default boot image
+12-06 19:10:44.769 11219 11219 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:10:45.084 11219 11219 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:10:46.444 11219 11219 D AndroidRuntime: Shutting down VM
+12-06 19:10:47.705 11147 11147 D ImageCapture: takePictureInternal
+12-06 19:10:51.146  1623  6127 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Cami/.pending-1797189051-CAMI_20261206_191051_126.jpg. Uid: 10174
+12-06 19:10:51.355  1623  6127 D MediaProvider: Moving /storage/emulated/0/Pictures/Cami/.pending-1797189051-CAMI_20261206_191051_126.jpg to /storage/emulated/0/Pictures/Cami/CAMI_20261206_191051_126.jpg
+12-06 19:10:52.181 11147 11153 I com.isaac.cami: JIT allocated 76KB for compiled code of void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:10:52.182 11147 11153 I com.isaac.cami: Compiler allocated 9120KB to compile void com.isaac.cami.CameraScreenKt.CameraScreen(kotlin.jvm.functions.Function0, int, int, boolean, androidx.compose.runtime.Composer, int, int)
+12-06 19:10:52.324 11270 11270 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:10:52.332 11270 11270 I AndroidRuntime: Using default boot image
+12-06 19:10:52.332 11270 11270 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:10:52.663 11270 11270 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:10:53.832 11270 11270 D AndroidRuntime: Shutting down VM
+12-06 19:10:53.879   485   750 W NotificationService: Toast already killed. pkg=com.isaac.cami token=android.os.BinderProxy@1cc351
+12-06 19:10:55.199 11147 11147 D ImageCapture: clearPipeline
+12-06 19:10:55.202 11147 11184 D Camera2CameraImpl: {Camera@61fefff[id=1]} Use cases [androidx.camera.core.ImageAnalysis-ac67197f-2ac1-4fc4-80b9-f3059ed013fe23958073, androidx.camera.core.ImageCapture-6d25d0f5-1c38-4325-b718-273a0e3b71aa256561278] now DETACHED for camera
+12-06 19:10:55.495 11147 11158 W com.isaac.cami: Long monitor contention with owner CameraX-core_camera_0 (11184) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1436) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 192ms
+12-06 19:10:55.786 11147 11154 I com.isaac.cami: NativeAlloc concurrent copying GC freed 83434(3529KB) AllocSpace objects, 42(3700KB) LOS objects, 49% free, 11MB/23MB, paused 76us,12us total 155.442ms
+12-06 19:10:55.842   419  2040 I Camera2ClientBase: Closed Camera 1. Client was: com.isaac.cami (PID 11147, UID 10174)
+12-06 19:10:58.883 11317 11317 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 19:10:58.886 11317 11317 I AndroidRuntime: Using default boot image
+12-06 19:10:58.886 11317 11317 I AndroidRuntime: Leaving lock profiling enabled
+12-06 19:10:58.954 11317 11317 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-06 19:10:59.971 11317 11317 D AndroidRuntime: Shutting down VM
